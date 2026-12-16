@@ -6,6 +6,7 @@
   <title>Harbor: the family day, in one place</title>
   <meta name="description" content="Harbor is an iPhone app for the parent who already holds the calendar, the meals, and the lists. Join the waitlist.">
   <link rel="icon" type="image/svg+xml" href="../assets/harbor-mark.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <style>
     @font-face {
       font-family: "IBM Plex Serif";
@@ -121,21 +122,16 @@
     }
 
     .mark {
-      width: 2.25rem;
       height: 2.25rem;
-      border-radius: 0.6rem;
-      background: var(--navy);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
       flex: none;
     }
 
     .mark img {
-      width: 1.28rem;
-      height: 1.28rem;
+      height: 2.25rem;
+      width: auto;
       display: block;
-      position: relative;
-      top: 1px; /* optical alignment: the anchor is heavier at the bottom */
     }
 
     .wordmark {
@@ -371,7 +367,7 @@
     <header>
       <a class="brand" href="../">
       <div class="mark" aria-hidden="true">
-        <img src="data:image/png;base64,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" width="20" height="20" alt="">
+        <img src="../assets/harbor-mark.svg" width="516" height="624" alt="">
       </div>
       <div class="wordmark">Harbor</div>
       </a>
@@ -398,7 +394,7 @@
         <h2 id="how-title">How the beta works</h2>
         <p>Harbor is in a free TestFlight beta for iPhone. The price is not set, and nothing is charged during the beta.</p>
         <ol>
-          <li>Join this list with your email, and you’ll get a TestFlight invite within a couple of days. Or join now with the public TestFlight link: <a href="https://testflight.apple.com/join/psjNQTb4">testflight.apple.com/join/psjNQTb4</a>.</li>
+          <li>Join this list with your email, and you’ll get a TestFlight invite within a couple of days. Or join now with the public TestFlight link: <a href="https://testflight.apple.com/join/17NqZMvN">testflight.apple.com/join/17NqZMvN</a>.</li>
           <li>Use it in a real week for two to three weeks. A second adult in the house can join with an invite code.</li>
           <li>Send feedback by replying to the invite email, emailing <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>, or using TestFlight’s built-in feedback (take a screenshot and send it).</li>
         </ol>
