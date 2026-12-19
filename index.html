@@ -3,308 +3,259 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harbor: the family’s day, in one place</title>
-  <meta name="description" content="Harbor is an iPhone app for the parent who already holds the calendar, the meals, and the lists. Join the waitlist.">
+  <title>Harbor: the calm home base for your household</title>
+  <meta name="description" content="Harbor is a free iPhone app for your household's day: tasks, meals, groceries, bills, workouts, and events in one place, with optional sharing and AI assistant support.">
   <link rel="icon" type="image/svg+xml" href="assets/harbor-mark.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta property="og:title" content="Harbor: the family’s day, in one place">
-  <meta property="og:description" content="Harbor is an iPhone app for the parent who already holds the calendar, the meals, and the lists. Join the waitlist.">
+  <link rel="stylesheet" href="assets/site.css">
+  <meta property="og:title" content="Harbor: the calm home base for your household">
+  <meta property="og:description" content="Harbor is a free iPhone app for your household's day: tasks, meals, groceries, bills, workouts, and events in one place, with optional sharing and AI assistant support.">
   <meta property="og:image" content="https://harborlife.app/assets/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Harbor anchor with the words The family’s day, in one place.">
   <meta property="og:url" content="https://harborlife.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Harbor">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Harbor: the family’s day, in one place">
-  <meta name="twitter:description" content="Harbor is an iPhone app for the parent who already holds the calendar, the meals, and the lists. Join the waitlist.">
+  <meta name="twitter:title" content="Harbor: the calm home base for your household">
+  <meta name="twitter:description" content="Harbor is a free iPhone app for your household's day: tasks, meals, groceries, bills, workouts, and events in one place, with optional sharing and AI assistant support.">
   <meta name="twitter:image" content="https://harborlife.app/assets/og-home.png">
-  <style>
-    @font-face {
-      font-family: "IBM Plex Serif";
-      src: url("assets/fonts/IBMPlexSerif-Medium.ttf") format("truetype");
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "IBM Plex Serif";
-      src: url("assets/fonts/IBMPlexSerif-SemiBold.ttf") format("truetype");
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "IBM Plex Sans";
-      src: url("assets/fonts/IBMPlexSans-Variable.ttf") format("truetype");
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --navy: #10243e;
-      --navy-deep: #0b1a2e;
-      --navy-mid: #1c3b5c;
-      --paper: #f6f4ef;
-      --white: #ffffff;
-      --ink: #132033;
-      --muted: #5a6570;
-      --line: #d8d4cb;
-      --focus: #2a5a86;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    body {
-      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      font-variant-ligatures: none;
-      font-feature-settings: "liga" 0, "dlig" 0, "clig" 0, "calt" 0;
-    }
-
-    .wordmark,
-    h1,
-    .benefits h2,
-    .why p,
-    .how h2 {
-      font-family: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-      font-variant-ligatures: none;
-      font-feature-settings: "liga" 0, "dlig" 0, "clig" 0, "calt" 0;
-      font-optical-sizing: auto;
-    }
-
-    a { color: var(--navy-mid); }
-
-    .wrap {
-      width: min(40rem, calc(100% - 2.5rem));
-      margin: 0 auto;
-      padding: 2rem 0 3.5rem;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 2.75rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand img {
-      height: 2.25rem;
-      width: auto;
-      display: block;
-    }
-
-    .wordmark {
-      font-family: "IBM Plex Serif", Georgia, serif;
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy);
-    }
-
-    .nav-cta {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-decoration: none;
-      border: 1px solid var(--line);
-      background: var(--white);
-      border-radius: 0.55rem;
-      padding: 0.5rem 0.85rem;
-      white-space: nowrap;
-    }
-
-    .nav-cta:hover { border-color: var(--navy-mid); }
-
-    h1 {
-      font-weight: 600;
-      font-size: clamp(2.05rem, 8vw, 3.15rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin: 0 0 0.9rem;
-      color: var(--navy-deep);
-    }
-
-    .lede {
-      margin: 0 0 1.75rem;
-      color: var(--muted);
-      font-size: 1.125rem;
-      max-width: 32rem;
-    }
-
-    .cta {
-      display: inline-block;
-      border: 0;
-      background: var(--navy);
-      color: var(--white);
-      font-weight: 600;
-      font-size: 1.05rem;
-      text-decoration: none;
-      border-radius: 0.55rem;
-      padding: 0.95rem 1.25rem;
-    }
-
-    .cta:hover { background: var(--navy-mid); }
-
-    .cta:focus {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    .cta-note {
-      margin: 0.75rem 0 2.75rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .benefits {
-      list-style: none;
-      margin: 0 0 2.5rem;
-      padding: 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .benefits li {
-      padding: 1.15rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .benefits h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin: 0 0 0.3rem;
-      color: var(--navy-deep);
-    }
-
-    .benefits p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .why {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 0.85rem;
-      padding: 1.25rem 1.25rem 1.3rem;
-      margin: 0 0 2.75rem;
-    }
-
-    .why h2 {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy-mid);
-      margin: 0 0 0.55rem;
-    }
-
-    .why p {
-      margin: 0;
-      font-size: 1.15rem;
-      line-height: 1.45;
-      color: var(--navy-deep);
-    }
-
-    .how {
-      margin: 0 0 2.75rem;
-    }
-
-    .how h2 {
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 0 0 0.75rem;
-      color: var(--navy-deep);
-    }
-
-    .how p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    footer {
-      margin-top: 0.25rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    footer a { color: var(--navy-mid); }
-
-    @media (min-width: 620px) {
-      .wrap { padding-top: 2.75rem; }
-    }
-  </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="./">
-        <img src="assets/harbor-mark.svg" width="516" height="624" alt="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="mark" aria-hidden="true"></span>
         <span class="wordmark">Harbor</span>
       </a>
-      <a class="nav-cta" href="waitlist/">Join the waitlist</a>
-    </header>
+      <nav class="nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#ai">AI assistants</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <!-- Swap this href to the App Store URL at launch. Until then the beta CTA stays on /waitlist/. -->
+        <a class="btn btn-small" href="/waitlist/">Join the waitlist</a>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-      <h1>The family’s day,<br>in one place.</h1>
-      <p class="lede">Harbor is an iPhone app for the parent who already holds the calendar, the meals, and the lists.</p>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Free on iPhone</p>
+          <h1>Your household's day, in one calm place.</h1>
+          <p class="lede">Harbor brings your tasks, meals, groceries, bills, workouts, and events together on your iPhone, so the plan for the day isn't stuck in one person's head.</p>
+          <div class="hero-actions">
+            <!-- Swap this href to the App Store URL at launch. Until then the beta CTA stays on /waitlist/. -->
+            <a class="btn" href="/waitlist/">Join the waitlist</a>
+            <a class="see-how" href="#daily-brief">See how it works ↓</a>
+          </div>
+          <p class="fine">Free to use on your own iPhone. No account needed. Cloud sync, sharing, and AI assistant features are part of Harbor Pro.</p>
+        </div>
+        <div class="phone-wrap" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-top">
+                <div>
+                  <p class="phone-kicker">Saturday morning · 72°</p>
+                  <p class="phone-title">Today</p>
+                </div>
+              </div>
+              <div class="brief-card">
+                <p class="card-label">Daily Brief</p>
+                <p>Two tasks before noon, dinner is Taco Night, and dry cleaning is still open.</p>
+              </div>
+              <div class="task-card">
+                <div class="task-row">
+                  <span class="check"></span>
+                  <p>Pick up dry cleaning</p>
+                </div>
+              </div>
+              <div class="task-card">
+                <div class="task-row">
+                  <span class="check"></span>
+                  <p>Water the plants</p>
+                </div>
+              </div>
+              <div class="dinner-card">
+                <p class="card-label">Dinner</p>
+                <p>Dinner: Taco Night</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <a class="cta" href="waitlist/">Join the waitlist</a>
-      <p class="cta-note">No account is created yet. We’ll email you a TestFlight invite within a couple of days. The beta is free; the price is not set.</p>
+    <section class="section" id="daily-brief">
+      <div class="wrap stack">
+        <h2>See today at a glance</h2>
+        <article class="card">
+          <h3>Daily Brief</h3>
+          <p>Open Harbor and see what's next: today's events, tasks and chores, dinner, and anything due soon. With Harbor Pro, the Daily Brief can also include what your connected AI assistants have planned or handled. An optional lock screen widget shows what's coming up without opening the app.</p>
+        </article>
+        <article class="card">
+          <h3>Overnight Brief</h3>
+          <p>With Harbor Pro and a connected AI assistant, wake up to a short summary of what your assistants added or handled overnight, so the morning starts with everyone on the same page.</p>
+        </article>
+      </div>
+    </section>
 
+    <section class="section section-dark" id="ai">
+      <div class="wrap">
+        <h2>Ready for your AI assistants</h2>
+        <p>Harbor is built to work with the AI assistants you already use.</p>
+        <div class="stack" style="margin-top:1.15rem">
+          <article class="card">
+            <h3>Connect your own assistants.</h3>
+            <p>Give your AI assistant a Harbor household key through Harbor's household API, and it can help keep your tasks, groceries, meals, and plans up to date.</p>
+          </article>
+          <article class="card">
+            <h3>Wake up to what they handled.</h3>
+            <p>The Overnight Brief shows what your assistants added or took care of overnight.</p>
+          </article>
+          <article class="card">
+            <h3>Hold the anchor to talk.</h3>
+            <p>Press and hold the anchor button to talk straight to your assistant and hear its reply.</p>
+          </article>
+        </div>
+        <div class="callouts">
+          <article class="card">
+            <h3>Your voice stays on your iPhone.</h3>
+            <p>Harbor turns what you say into text on your iPhone, and only that text is sent to your connected assistant. The audio itself never leaves your phone.</p>
+          </article>
+          <article class="card">
+            <h3>Bring your own AI.</h3>
+            <p>Harbor works with assistants you connect and pay for yourself. You stay in control of which assistants you connect, and you can disconnect one anytime.</p>
+          </article>
+        </div>
+        <p class="fine" style="margin-top:1.15rem;color:#d5e8e2">AI assistants are optional and part of Harbor Pro. Harbor works fully as a household app without them.</p>
+      </div>
+    </section>
 
-      <section class="how" aria-labelledby="how-title">
-        <h2 id="how-title">How the beta works</h2>
-        <p>Harbor is in a free TestFlight beta for iPhone. <a href="waitlist/">Join the waitlist</a> and you’ll get a TestFlight invite by email within a couple of days, or join now: <a href="https://testflight.apple.com/join/17NqZMvN">testflight.apple.com/join/17NqZMvN</a>. Use it for two to three weeks, then send feedback by replying to the invite, emailing <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>, or using TestFlight’s built-in feedback (screenshot and send). You can stop anytime. The price is not set.</p>
-      </section>
+    <section class="section section-alt" id="features">
+      <div class="wrap">
+        <h2>One plan for the whole household</h2>
+        <div class="feature-grid">
+          <article class="card"><h3>Tasks and chores</h3><p>Who's doing what, and when.</p></article>
+          <article class="card"><h3>Groceries and pantry</h3><p>One shared grocery list that updates as people add to it, plus what's already at home.</p></article>
+          <article class="card"><h3>Meals and recipes</h3><p>Plan the week and keep favorite recipes handy.</p></article>
+          <article class="card"><h3>Bills and budget</h3><p>See what's due, what's about to renew, and how the month is going.</p></article>
+          <article class="card"><h3>Workouts</h3><p>Plan the week's workouts and log your sets.</p></article>
+          <article class="card"><h3>Events</h3><p>The household calendar in week or month view.</p></article>
+          <article class="card"><h3>Share with your household.</h3><p>With Harbor Pro, invite your partner or household with a link or a code. One Harbor Pro subscription covers your invited partner at the household level, even outside Apple Family Sharing. Everyone sees the shared plan update in real time on their own iPhone.</p></article>
+          <article class="card"><h3>Your iPhone Calendar.</h3><p>With Harbor Pro, turn on two-way sync with your iPhone Calendar. Any Google, iCloud, or Exchange calendar you've added in iOS Settings shows up in Harbor through your iPhone Calendar.</p></article>
+        </div>
+      </div>
+    </section>
 
-      <ul class="benefits">
-        <li>
-          <h2>See today at a glance</h2>
-          <p>The Daily Brief, and an optional lock screen widget, show what’s next so the day is not stuck in one person’s head.</p>
-        </li>
-        <li>
-          <h2>Share one family calendar</h2>
-          <p>Import a .ics file, or connect Google Calendar (read-only; this may require Harbor Pro). Both adults in the household can see the same plan. Outlook is not supported yet.</p>
-        </li>
-        <li>
-          <h2>Keep the rest of the week together</h2>
-          <p>Tasks and chores, weekly meals and recipes, the grocery list, bills, subscriptions, and a simple budget live in one app.</p>
-        </li>
-      </ul>
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <h2>Start free. Upgrade if you want to share.</h2>
+        <p class="price-lead">Free works privately on one iPhone, no account required. Harbor Pro is $4.99/month with a 7-day free trial · $39.99/year with a 14-day free trial. An account is needed for cloud features.</p>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <caption class="visually-hidden">Free and Harbor Pro comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Free<br><span>$0</span></th>
+                <th scope="col" class="pro-col">Harbor Pro<br><span>Best for households</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Tasks, events, meals and recipes</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Groceries and pantry</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Bills and budget</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Gym and workouts</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Weather</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">On-device anchor brain dump</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Local JSON backup export</th><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Cloud sync across devices</th><td>—</td><td>✓</td></tr>
+              <tr><th scope="row">Real-time household sharing</th><td>—</td><td>✓</td></tr>
+              <tr><th scope="row">AI-Agent Hub and anchor voice</th><td>—</td><td>✓</td></tr>
+              <tr><th scope="row">Two-way iPhone Calendar sync</th><td>—</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="price-notes">
+          <p><strong>One subscription covers the household.</strong> One Harbor Pro subscription covers your invited partner at the household level—even if they aren't in your Apple Family Sharing group—and also supports Apple Family Sharing.</p>
+          <p><strong>Annual saves about a third</strong> compared with paying monthly (about $3.33 a month), and comes with the longer 14-day free trial.</p>
+          <p class="fine">Subscriptions are billed through your Apple ID and renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your iPhone's Settings. See <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy</a>.</p>
+        </div>
+      </div>
+    </section>
 
-      <section class="why" aria-labelledby="why-title">
-        <h2 id="why-title">Why I built it</h2>
-        <p>I built Harbor as a stay-at-home dad of three. I wanted our household’s day to live in one place, not across texts, notes, and my own memory.</p>
-      </section>
-    </main>
+    <section class="section section-alt faq" id="faq">
+      <div class="wrap">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Is Harbor really free?</summary>
+          <p>Yes. The free version includes tasks, events, meals and recipes, groceries and pantry, bills and budget, gym and workouts, weather, the on-device anchor brain dump, and local JSON backup export, all kept privately on your iPhone with no account needed. Cloud sync, household sharing, connecting AI assistants, and two-way iPhone Calendar sync are part of Harbor Pro.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>Not for the free version. You only need an account for Harbor Pro features that sync or share. You can sign in with Apple or continue with email.</p>
+        </details>
+        <details>
+          <summary>Do I need an AI assistant to use Harbor?</summary>
+          <p>No. Harbor is a complete household app on its own. Connecting an AI assistant is optional.</p>
+        </details>
+        <details>
+          <summary>Which AI assistants work with Harbor?</summary>
+          <p>Harbor is built for AI assistants that can use its household API. You connect your own assistant and use your own account with its provider.</p>
+        </details>
+        <details>
+          <summary>Does Harbor record my voice?</summary>
+          <p>Harbor turns what you say into text on your iPhone. Only that text is sent to your connected assistant; the audio never leaves your phone.</p>
+        </details>
+        <details>
+          <summary>How do I invite my partner?</summary>
+          <p>In Harbor, open Menu → Household → Invite someone. You can share a one-time invite link or copy a typed invite code. Invite links last 7 days and work once.</p>
+        </details>
+        <details>
+          <summary>Does Harbor work with my Google or iCloud calendar?</summary>
+          <p>Yes, with Harbor Pro. Harbor syncs both ways with your iPhone Calendar, so any Google, iCloud, or Exchange calendar you've added in iOS Settings → Calendar is included.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>In the free version, on your iPhone. If you use Harbor Pro cloud features, your synced and shared information is stored in Harbor's secure cloud, hosted in the United States. We don't sell your data. See the <a href="/privacy/">Privacy Policy</a>.</p>
+        </details>
+        <details>
+          <summary>How do I cancel Harbor Pro?</summary>
+          <p>On your iPhone, open Settings, tap your name, tap Subscriptions, choose Harbor, and cancel. You'll keep Pro until the end of the period you paid for.</p>
+        </details>
+        <details>
+          <summary>Which devices does Harbor support?</summary>
+          <p>Harbor is for iPhone.</p>
+        </details>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <p>In Harbor, open Menu → Account → Delete account. Deleting your account permanently removes your cloud data. See <a href="/support/">Support</a> for details.</p>
+        </details>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-      Harbor is in a free TestFlight beta. <a href="waitlist/">Join the waitlist</a>.
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="mark" aria-hidden="true"></span>
+        Harbor: the calm home base for your household.
+      </div>
+      <div class="footer-links">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/support/">Support</a>
+        <!-- Swap this href to the App Store URL at launch. Until then the beta CTA stays on /waitlist/. -->
+        <a href="/waitlist/">Join the waitlist</a>
+      </div>
+      <p>Contact: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a></p>
+      <p>© 2027 [Harbor LLC Name — TBD]. Harbor is not affiliated with Apple. Apple, iPhone, App Store, and Family Sharing are trademarks of Apple Inc.</p>
+    </div>
+  </footer>
 </body>
 </html>
