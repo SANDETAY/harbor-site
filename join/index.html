@@ -241,7 +241,8 @@
         <li class="step">
           <h2>Get the app</h2>
           <p>Install Harbor on your iPhone. The TestFlight beta is free.</p>
-          <a class="cta" href="https://testflight.apple.com/join/17NqZMvN">Get Harbor on TestFlight</a>
+          <!-- PUBLIC_TESTFLIGHT_LINK is set in ../assets/config.js. Swap that one line when the Public Testers URL is ready. -->
+          <a class="cta" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Get Harbor on TestFlight</a>
         </li>
         <li class="step" id="join-step" hidden>
           <h2>Join the household</h2>
@@ -271,5 +272,7 @@
       step.hidden = false;
     })();
   </script>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/testflight.js"></script>
 </body>
 </html>

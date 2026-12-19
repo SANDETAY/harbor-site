@@ -195,7 +195,8 @@
     <main>
       <h1>Download Harbor on TestFlight</h1>
       <p class="lede">Harbor is an iPhone app for the parent who already holds the calendar, the meals, and the lists. The beta is free.</p>
-      <a class="cta" href="https://testflight.apple.com/join/17NqZMvN">Get Harbor on TestFlight</a>
+      <!-- PUBLIC_TESTFLIGHT_LINK is set in ../assets/config.js. Swap that one line when the Public Testers URL is ready. -->
+      <a class="cta" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Get Harbor on TestFlight</a>
       <p class="note">Opens Apple’s TestFlight page, where you can install Harbor on your iPhone.</p>
     </main>
 
@@ -203,5 +204,7 @@
       Harbor is in a free TestFlight beta. <a href="../">Back to Harbor</a>.
     </footer>
   </div>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/testflight.js"></script>
 </body>
 </html>
