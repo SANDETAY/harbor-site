@@ -136,19 +136,19 @@ html.story-mobile-on .story-mobile { display: block; }
 }
 
 .story-mobile {
-  padding: 1.15rem 0 2.5rem;
+  padding: 16px 0 2.5rem;
 }
 
 .mobile-beat {
   width: min(28rem, calc(100% - 2rem));
   margin: 0 auto 2.6rem;
-  padding-top: calc(var(--header-h) + 24px);
+  padding-top: calc(var(--header-h) + 12px);
   text-align: center;
-  scroll-margin-top: calc(var(--header-h) + 24px);
+  scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
 .mobile-beat:first-child {
-  padding-top: 0.35rem;
+  padding-top: 0;
 }
 
 .mobile-copy h1,
