@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Harbor</title>
-  <meta name="description" content="How Harbor handles information on your iPhone and, if you use Harbor Pro, in Harbor's cloud.">
-  <link rel="icon" type="image/svg+xml" href="../assets/harbor-mark.svg">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/site.css">
+  <meta name="description" content="How Harbor handles information on your iPhone, and what is stored if you sign in to sync, share, or connect an assistant.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/assets/harbor-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
+<body class="legal-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -17,132 +18,286 @@
         <span class="mark" aria-hidden="true"></span>
         <span class="wordmark">Harbor</span>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/features/">Features</a>
+        <a href="/updates/">Updates</a>
         <a href="/support/">Support</a>
-        <!-- Swap this href to the App Store URL at launch. Until then the beta CTA stays on /waitlist/. -->
-        <a class="btn btn-small" href="/waitlist/">Join the waitlist</a>
+        <a class="btn btn-small" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the beta</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="legal-main">
-    <article class="wrap legal">
-      <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: the App Store launch date · Last updated: December 19, 2026</p>
-      <p class="meta">[Harbor LLC Name — TBD] · Contact: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a> · Website: <a href="https://harborlife.app/support/">https://harborlife.app/support/</a></p>
+  <main id="main">
+    <section class="privacy-hero">
+      <div class="wrap">
+        <h1>Your home stays yours.</h1>
+        <p>Free Harbor keeps your household on your iPhone. No ads. No tracking.</p>
+      </div>
+    </section>
 
-      <nav class="toc" aria-label="On this page">
-        <strong>On this page</strong>
-        <ul>
-          <li><a href="#short">The short version</a></li>
-          <li><a href="#local">1. Local-only mode (free)</a></li>
-          <li><a href="#cloud">2. Information we handle when you use cloud features</a></li>
-          <li><a href="#use">3. How we use information</a></li>
-          <li><a href="#calendar">4. iPhone Calendar sync</a></li>
-          <li><a href="#ai">5. AI assistants, BYOK, and voice</a></li>
-          <li><a href="#share">6. Who we share information with</a></li>
-          <li><a href="#backup">7. Backups and export</a></li>
-          <li><a href="#retention">8. Retention and deletion</a></li>
-          <li><a href="#security">9. Security</a></li>
-          <li><a href="#rights">10. Your choices and rights</a></li>
-          <li><a href="#children">11. Children</a></li>
-          <li><a href="#where">12. Where information is processed</a></li>
-          <li><a href="#changes">13. Changes to this policy</a></li>
-          <li><a href="#contact">14. Contact</a></li>
-        </ul>
-      </nav>
+    <section class="promise-wrap" aria-label="Privacy promises">
+      <div class="wrap promise-grid">
+        <article class="promise-card">
+          <span class="promise-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="10" y="3.5" width="12" height="25" rx="3"/><path d="M14 25.5h4"/></svg>
+          </span>
+          <h2>Stays on your iPhone</h2>
+          <p>No account needed for the free version.</p>
+        </article>
+        <article class="promise-card">
+          <span class="promise-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="10"/><path d="M9 9l14 14"/></svg>
+          </span>
+          <h2>No tracking, no ads</h2>
+          <p>No analytics in the app or on this site.</p>
+        </article>
+        <article class="promise-card">
+          <span class="promise-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="12" y="4" width="8" height="14" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5"/></svg>
+          </span>
+          <h2>Your voice stays on your phone</h2>
+          <p>Speech is turned into text on the device.</p>
+        </article>
+        <article class="promise-card">
+          <span class="promise-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 4l10 4v7c0 6.2-4.1 10.6-10 13-5.9-2.4-10-6.8-10-13V8l10-4z"/><path d="M12 16l3 3 6-6"/></svg>
+          </span>
+          <h2>You're in control</h2>
+          <p>Free backup, and delete your account anytime in the app.</p>
+        </article>
+      </div>
+    </section>
 
-      <h2 id="short">The short version</h2>
-      <ul>
-        <li>The free version of Harbor keeps your household information on your iPhone. No account is needed.</li>
-        <li>Cloud features are optional and part of Harbor Pro. If you use them, synced and shared information is stored with Supabase in the United States.</li>
-        <li>Your voice stays on your iPhone. Harbor turns speech into text on the phone, and only that text is sent to a connected assistant.</li>
-        <li>We do not sell your data, show ads, or use advertising trackers.</li>
-        <li>AI assistants are yours. You connect them, you pay their providers, and you can disconnect them anytime.</li>
-        <li>You can delete your account in the app: Menu → Account → Delete account.</li>
-      </ul>
+    <section class="signin-band">
+      <div class="wrap">
+        <h2>When you sign in</h2>
+        <p class="signin-lede">Sign-in is only needed for sync, sharing, AI assistants, and in-app support notes.</p>
+        <div class="signin-visual">
+          <div>
+            <strong>Sync</strong>
+            <span>Cloud sync needs sign-in.</span>
+          </div>
+          <div>
+            <strong>Sharing</strong>
+            <span>Household sharing needs sign-in.</span>
+          </div>
+          <div>
+            <strong>AI assistants</strong>
+            <span>Connecting an assistant needs sign-in.</span>
+          </div>
+        </div>
+        <p class="signin-store">Signed-in information is stored on servers in the United States. It is never sold.</p>
+      </div>
+    </section>
 
-      <h2 id="local">1. Local-only mode (free)</h2>
-      <p>In the free version, Harbor works privately on one iPhone. Tasks, events, meals and recipes, groceries and pantry, bills and budget, workouts, the on-device anchor brain dump, and local JSON backup export stay on that phone. No Harbor account is required.</p>
-      <p>Weather uses Apple WeatherKit and your location only if you allow it. A barcode lookup may send the barcode number to Open Food Facts so Harbor can fill in a product name. Voice and brain dump stay on the phone: Harbor turns what you say into text on your iPhone. The audio itself is not uploaded.</p>
+    <nav class="policy-jump" aria-label="Policy sections">
+      <div class="wrap policy-jump-row">
+        <a href="#short">Short version</a>
+        <a href="#local">On your iPhone</a>
+        <a href="#account">Sign in</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#voice">Voice</a>
+        <a href="#ai">Assistants</a>
+        <a href="#share">Sharing</a>
+        <a href="#deletion">Deletion</a>
+      </div>
+    </nav>
 
-      <h2 id="cloud">2. Information we handle when you use cloud features</h2>
-      <p>Harbor Pro cloud features need an account. You can Sign in with Apple or Continue with email.</p>
-      <h3>Account info</h3>
-      <p>We handle the identifiers needed to sign you in, such as your email address or Apple sign-in identifier, and the display name you choose.</p>
-      <h3>Household info</h3>
-      <p>If you share a household, we store household membership, invite links and codes, and the sharing switches the owner sets. One Harbor Pro subscription covers an invited partner at the household level, even outside Apple Family Sharing, and also supports Apple Family Sharing.</p>
-      <h3>Household content</h3>
-      <p>Synced and shared household content can include tasks, events, briefs, recipes, meals, pantry, groceries, bills, subscriptions, budget, workouts, and related notes you save in Harbor.</p>
-      <h3>AI assistant connections</h3>
-      <p>If you connect an assistant, Harbor stores a hashed household key and an encrypted webhook so that assistant can reach your household API. Harbor does not keep the raw key after it is shown once.</p>
-      <h3>Voice requests</h3>
-      <p>When you hold the anchor to talk to a connected assistant, Harbor stores the text of the request and the delivery status of that turn so the reply can come back to your phone.</p>
-      <h3>Usage stats</h3>
-      <p>Harbor keeps usage counts on the phone. For signed-in users those counts can sync. You can review them in Menu → Usage stats. Shared household stats, if the owner turns sharing on, are counts only, not names or notes.</p>
-      <h3>Technical info</h3>
-      <p>Our cloud providers process ordinary technical information needed to run the service, such as IP address, device and app version, and request logs.</p>
-      <p>We do not store payment card details. Subscriptions are billed by Apple through your Apple ID.</p>
+    <section class="policy-wrap">
+      <div class="wrap policy-acc">
+        <h2 class="policy-title">Privacy Policy</h2>
+        <p class="policy-intro">This Privacy Policy explains what information Harbor handles, why, and the choices you have. Harbor is an iPhone app published by Harbor ("we", "us").</p>
 
-      <h2 id="use">3. How we use information</h2>
-      <p>We use information to provide Harbor, sync and share a household when you ask us to, deliver assistant requests you start, send support replies, keep the service secure, and meet legal obligations. We do not use household content for advertising.</p>
+        <details id="short">
+          <summary>The short version</summary>
+          <div class="policy-body">
+            <p>In the free version, your household information stays on your iPhone. No account is needed. If you sign in to sync, share, or connect an assistant, the information those features need is stored with Supabase in the United States. Harbor does not track you, and it does not sell your information.</p>
+            <p>Free Harbor keeps your household information on your iPhone. No account is needed.</p>
+            <p>A few free features contact outside services only when you use them: weather, product lookup, an update check, and a calendar link if you add one.</p>
+            <p>Sign-in is only needed for sync, sharing, AI assistants, and in-app support notes. You can sign in with Apple, or with email and a password.</p>
+            <p>Your voice is turned into text on your iPhone. The audio never leaves your phone.</p>
+            <p>Harbor has no ads, no analytics, and no tracking.</p>
+            <p>You can export a free JSON backup, and you can delete a signed-in account in the app.</p>
+          </div>
+        </details>
 
-      <h2 id="calendar">4. iPhone Calendar sync</h2>
-      <p>With Harbor Pro you can turn on Menu → Calendar sync → Sync with iPhone Calendar. Harbor then syncs both ways with your iPhone Calendar. Any Google, iCloud, or Exchange calendar you have added in iOS Settings → Calendar can show up in Harbor through that iPhone Calendar. Harbor does not make a direct Google connection.</p>
+        <details id="local">
+          <summary>1. Free Harbor stays on your iPhone</summary>
+          <div class="policy-body">
+            <p>When you use Harbor without signing in, the information you add stays on your iPhone. That includes your profile, household, tasks, events, briefs, recipes, dinners, pantry, groceries, bills, subscriptions, budgets, spending, savings, income, receipts, workouts, and settings. We do not receive that household information.</p>
+            <p>Usage counts, such as which parts of the app you use, stay on your iPhone unless you sign in. Widgets read household information stored on the phone.</p>
+            <p>Without an account, the phone contacts an outside service only in these cases:</p>
+            <p><strong>Weather.</strong> If you allow location, Apple WeatherKit uses your location, rounded to about 1 km, to get the forecast. Harbor also loads Apple’s weather attribution image.</p>
+            <p><strong>Product lookup.</strong> A barcode or product search can be sent to Open Food Facts. If needed, Harbor also tries Open Products Facts. The request includes the barcode or search text.</p>
+            <p><strong>Update check.</strong> Harbor requests <a href="https://harborlife.app/version.json">harborlife.app/version.json</a> to see whether the app needs an update. That request does not include your household information.</p>
+            <p><strong>Calendar link.</strong> If you import events from a calendar link, your iPhone fetches that link.</p>
+            <p>Harbor has no analytics, crash reporting, or tracking software. If you delete the app or lose the phone without a backup, information stored only on the phone may be lost.</p>
+          </div>
+        </details>
 
-      <h2 id="ai">5. AI assistants, BYOK, and voice</h2>
-      <p>Connecting an AI assistant is optional and part of Harbor Pro. Harbor uses on-device Apple speech recognition. Only the text is sent to your connected assistant. Voice sends are limited to 8 a minute and 40 an hour. Saved transcripts are kept until you delete your account. Assistant keys are stored hashed.</p>
+        <details id="account">
+          <summary>2. Information we handle if you sign in</summary>
+          <div class="policy-body">
+            <p>Sign-in is only needed for cloud sync, household sharing, AI assistants, and in-app support notes. You can use Sign in with Apple, or email and a password. There is no email-code sign-in.</p>
+            <p>If you sign in, Harbor’s cloud service, Supabase, may store:</p>
+            <p><strong>Account information:</strong> your email address or Apple sign-in identifier, and the name Apple provides if you share it. Your Harbor profile can include a display name, household, and onboarding progress.</p>
+            <p><strong>Household information:</strong> the household, its members, family members without their own login, invite links, and invite codes.</p>
+            <p><strong>Household content:</strong> tasks, events, recipes, dinner plans, pantry, groceries, bills, subscriptions, budget, spending, savings, income, receipts, workouts, and related household records.</p>
+            <p><strong>Photos:</strong> recipe photos and member photos, kept in private storage.</p>
+            <p><strong>Shared household copies:</strong> for a signed-in household, Harbor can store a shared copy of recipes, including photo data, dinners, dinner themes, events, weekly spending settings, and deletion marks. If calendar sync is on, those events include copies of events from the phone’s calendars: title, date, time, duration, location, recurrence, and the phone event id. Calendar name and color stay on the phone.</p>
+            <p><strong>Briefs, voice turns, assistant keys, usage counts, and support notes,</strong> as described below.</p>
+            <p><strong>Purchase status:</strong> Harbor records whether the household has Harbor Plus. Apple handles the payment. Harbor does not see your card details.</p>
+            <p>Invite links are one-time, stored as a hash, and expire after 7 days. The household owner can create and revoke them. Invite codes stay valid until they are revoked.</p>
+            <p>In-app support notes need a signed-in session. The note is stored and emailed to <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>.</p>
+          </div>
+        </details>
 
-      <h2 id="share">6. Who we share information with</h2>
-      <p>We share household information with people in your household when sharing is on. We send the text of a voice request, and the household data an assistant is allowed to use, to the AI assistants you connect. We use service providers such as Supabase, Apple, and Open Food Facts to run Harbor. We may disclose information if the law requires it, or as part of a business transfer. We do not sell personal information, and we do not share it for cross-context behavioral advertising.</p>
+        <details id="use">
+          <summary>3. How we use information</summary>
+          <div class="policy-body">
+            <p>We use information to provide Harbor, sync and share a household when you ask, deliver requests to assistants you connect, send support replies, keep the service working, limit how often voice requests can be sent, and meet legal obligations. We do not use household content for advertising, and we do not sell it.</p>
+          </div>
+        </details>
 
-      <h2 id="backup">7. Backups and export</h2>
-      <p>The free version includes local JSON backup export. Menu → Sync and backup → Back up now writes a local file named <code>Harbor-Backup-YYYY-MM-DD.json</code> and opens the iOS share sheet. Harbor does not keep a server copy of that file. If you use cloud features, Supabase keeps automated daily cloud backups for 7 days.</p>
+        <details id="calendar">
+          <summary>4. Calendar</summary>
+          <div class="policy-body">
+            <p>Calendar access is off until you turn it on. Harbor uses Apple’s calendar access on your iPhone. Calendar sync is free. Harbor reads and updates the iPhone calendar you choose. It does not ask for your calendar account password.</p>
+            <p>If you use Harbor without signing in, calendar information stays on your iPhone. If you are signed in and calendar sync is on, copies of those phone calendar events are stored with the household, as described in section 2. You can turn calendar sync off in Harbor, or turn off calendar access in iOS Settings.</p>
+          </div>
+        </details>
 
-      <h2 id="retention">8. Retention and deletion</h2>
-      <p>In Harbor, open Menu → Account → Delete account, below Sign out. Deleting your account permanently removes briefs, saved voice transcripts, assistant keys, usage counts, and other cloud data tied to that account. If other people remain in the household, the shared household stays for them. If you are the only member, the household is deleted. Cloud backups expire after 7 days. Deleting your Harbor account does not cancel an Apple subscription; cancel that in your iPhone Settings. You can also email <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>.</p>
+        <details id="voice">
+          <summary>5. Voice, Daily Brief, and notifications</summary>
+          <div class="policy-body">
+            <p>When you hold the anchor to talk, Harbor turns speech into text on your iPhone. If on-device speech recognition is not available, listening stops. The audio never leaves your phone and is not stored by Harbor.</p>
+            <p>Without a signed-in assistant connection, Harbor answers on the phone and does not send what you said. If you are signed in and have connected an assistant, only the text is sent to Harbor’s server and then to that assistant. Harbor stores the text, the assistant’s reply, and whether it was delivered. Voice sends are limited to 8 a minute and 40 an hour.</p>
+            <p>The Daily Brief is built on your iPhone. A connected assistant can also save and read briefs in the cloud. Notifications are scheduled on your iPhone. Harbor does not use push notifications.</p>
+          </div>
+        </details>
 
-      <h2 id="security">9. Security</h2>
-      <p>We use HTTPS, hashed assistant keys, encrypted assistant webhooks, and access controls so a signed-in person can reach only the household they belong to. No method of storage or transmission is perfectly secure. Protect your Apple ID, email account, and assistant keys.</p>
+        <details id="ai">
+          <summary>6. AI assistants</summary>
+          <div class="policy-body">
+            <p>Connecting an AI assistant is optional. You create each assistant in Harbor, and that needs sign-in. Harbor shows an assistant key once. Only a hash of the key, plus a short prefix to help you recognize it, is stored. You can revoke a key, and a revoked key stops working.</p>
+            <p>An assistant you connect can use Harbor’s household API to read and update briefs, tasks, events, recipes and recipe photos, dinners and dinner themes, pantry, groceries, bills and subscriptions, budget, spending, savings, income, money settings, approvals, members, workouts, voice replies, help, and agent feedback. Only connect assistants you trust. The assistant’s provider handles information under its own privacy policy.</p>
+            <p>If you connect an assistant for voice, Harbor stores that assistant’s webhook address and key in encrypted form.</p>
+          </div>
+        </details>
 
-      <h2 id="rights">10. Your choices and rights</h2>
-      <p>You can use Harbor free without an account, disconnect an assistant, turn calendar sync off, export a local backup, and delete your account in the app. Depending on where you live, you may have rights to access, correct, or delete personal information. Email <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a> to make a request.</p>
+        <details id="share">
+          <summary>7. Sharing and other companies</summary>
+          <div class="policy-body">
+            <p>We share information only:</p>
+            <p>With people in your household, when you share a household.</p>
+            <p>With AI assistants you connect.</p>
+            <p>With service providers that help run Harbor: Supabase for cloud hosting and sign-in; Apple for the App Store, purchases, WeatherKit, on-device speech recognition, and calendar access; Open Food Facts and Open Products Facts for product lookup; and Gmail, used to deliver support notes to Harbor’s inbox.</p>
+            <p>If the law requires it, or to protect people or Harbor.</p>
+            <p>In a business transfer, such as a merger or sale. This policy would continue to apply to that information.</p>
+            <p>Purchases go through Apple. Harbor does not receive your payment card details.</p>
+            <p>We do not sell personal information, and we do not share it for advertising or tracking.</p>
+          </div>
+        </details>
 
-      <h2 id="children">11. Children</h2>
-      <p>Harbor is not directed to children under 13. We do not knowingly collect personal information from children under 13.</p>
+        <details id="where">
+          <summary>8. Where information is stored</summary>
+          <div class="policy-body">
+            <p>Free Harbor stores household information on your iPhone. Signed-in cloud information is stored in the United States, in Supabase’s <code>us-west-2</code> region in Oregon, on AWS.</p>
+          </div>
+        </details>
 
-      <h2 id="where">12. Where information is processed</h2>
-      <p>Cloud information is processed in the United States, in Supabase's <code>us-west-2</code> region in Oregon.</p>
+        <details id="retention">
+          <summary>9. Retention and backups</summary>
+          <div class="policy-body">
+            <p>Information stored only on your iPhone stays there until you delete it or delete the app.</p>
+            <p>Signed-in cloud information is kept while the account exists. Supabase keeps daily backups of the cloud database for 7 days.</p>
+            <p>JSON backup export is free. Menu → Sync and backup → Back up now writes a file named <code>Harbor-Backup-YYYY-MM-DD.json</code> on your iPhone and opens the share sheet. Harbor does not upload that file or keep a server copy of it.</p>
+          </div>
+        </details>
 
-      <h2 id="changes">13. Changes to this policy</h2>
-      <p>We may update this policy. The “Last updated” date will change when we do. Continued use of Harbor after an update means you accept the revised policy.</p>
+        <details id="deletion">
+          <summary>10. Deletion and export</summary>
+          <div class="policy-body">
+            <p>If you use Harbor without an account, delete information in the app or delete the app. There is no cloud account to delete.</p>
+            <p>If you have an account, open Menu → Account → Delete account, below Sign out. Deleting the account removes your sign-in, your recipe photos, and your cloud records, including briefs, voice turns, assistant connections, assistant keys, tasks, events, recipes, money records, workouts, usage counts, and support notes. If other people remain in the household, the shared household stays for them. If you are the only member, the household is deleted. After deletion, information may remain in daily cloud backups for up to 7 days.</p>
+            <p>Deleting a Harbor account does not cancel an Apple subscription. Cancel that in your iPhone Settings.</p>
+            <p>You can also email <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a> to ask about deletion or a copy of your information.</p>
+          </div>
+        </details>
 
-      <h2 id="contact">14. Contact</h2>
-      <p>[Harbor LLC Name — TBD]<br>
-      Email: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a><br>
-      Support: <a href="https://harborlife.app/support/">https://harborlife.app/support/</a></p>
-    </article>
+        <details id="website">
+          <summary>11. This website</summary>
+          <div class="policy-body">
+            <p>harborlife.app is hosted on GitHub Pages. The site does not load analytics.</p>
+            <p>If you join the waitlist, the email address you enter is stored in Supabase, along with a note that it came from the waitlist page.</p>
+          </div>
+        </details>
+
+        <details id="children">
+          <summary>12. Children</summary>
+          <div class="policy-body">
+            <p>Harbor is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has given us personal information, contact us and we will delete it.</p>
+          </div>
+        </details>
+
+        <details id="security">
+          <summary>13. Security</summary>
+          <div class="policy-body">
+            <p>Cloud information is encrypted in transit and at rest by Supabase’s standard service. Harbor is not end-to-end encrypted. Harbor also uses access rules so a signed-in person can reach only the household they belong to, hashed assistant keys, and encrypted storage for assistant webhook addresses and keys. Speech recognition stays on the phone. No method of storage or transmission is perfectly secure. Protect your Apple ID, email password, and assistant keys.</p>
+          </div>
+        </details>
+
+        <details id="choices">
+          <summary>14. Your choices</summary>
+          <div class="policy-body">
+            <p>You can use Harbor without an account, turn calendar sync off, disconnect an assistant, revoke an assistant key, turn off notifications, export a free JSON backup, and delete an account in the app. Depending on where you live, you may have rights to access, correct, or delete personal information. Email <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a> to make a request.</p>
+          </div>
+        </details>
+
+        <details id="changes">
+          <summary>15. Changes</summary>
+          <div class="policy-body">
+            <p>We may update this policy. The “Last updated” date will change when we do.</p>
+          </div>
+        </details>
+
+        <details id="contact">
+          <summary>16. Contact</summary>
+          <div class="policy-body">
+            <!-- Replace "Harbor" with the registered LLC name after filing. -->
+            <p>Harbor</p>
+            <p>Email: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a></p>
+            <p>Support: <a href="https://harborlife.app/support/">https://harborlife.app/support/</a></p>
+          </div>
+        </details>
+
+        <p class="policy-quiet">Last updated: December 30, 2026 · <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a></p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="mark" aria-hidden="true"></span>
-        Harbor: the calm home base for your household.
+        Harbor
       </div>
       <div class="footer-links">
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/support/">Support</a>
-        <!-- Swap this href to the App Store URL at launch. Until then the beta CTA stays on /waitlist/. -->
+        <a href="/updates/">Updates</a>
+        <a href="/features/">Features</a>
         <a href="/waitlist/">Join the waitlist</a>
       </div>
       <p>Contact: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a></p>
-      <p>© 2027 [Harbor LLC Name — TBD]. Harbor is not affiliated with Apple. Apple, iPhone, App Store, and Family Sharing are trademarks of Apple Inc.</p>
+<!-- Replace "Harbor" with the registered LLC name after filing. -->
+      <p>© 2027 Harbor. Harbor is not affiliated with Apple. Apple, iPhone, App Store, TestFlight, and Family Sharing are trademarks of Apple Inc.</p>
     </div>
   </footer>
+  <script src="/assets/config.js"></script>
+  <script src="/assets/testflight.js"></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>

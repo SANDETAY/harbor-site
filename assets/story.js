@@ -1,0 +1,233 @@
+(function () {
+  var live = document.getElementById("story-live");
+  var fallback = document.getElementById("story-fallback");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function fitPhone(fit) {
+    if (!fit) return;
+    var scale = fit.clientWidth / 390;
+    fit.style.setProperty("--phone-scale", String(scale));
+  }
+
+  function fitAllPhones() {
+    var fits = document.querySelectorAll(".phone-fit");
+    for (var i = 0; i < fits.length; i++) fitPhone(fits[i]);
+  }
+
+  function phoneDevice() {
+    var tpl = document.getElementById("phone-template");
+    if (!tpl) return null;
+    var fit = tpl.content.querySelector(".phone-fit");
+    return fit ? fit.cloneNode(true) : null;
+  }
+
+  function clonePhone(target, state) {
+    if (!target) return;
+    var node = phoneDevice();
+    if (!node) return;
+    target.innerHTML = "";
+    target.appendChild(node.firstElementChild);
+    applyState(target.querySelector(".device"), state || { screen: "today" });
+    fitPhone(target);
+  }
+
+  function applyState(device, state) {
+    if (!device) return;
+    device.setAttribute("data-screen", state.screen || "today");
+    device.setAttribute("data-layout", state.layout || "default");
+    device.setAttribute("data-dock", state.dock || "open");
+    device.setAttribute("data-panel", state.panel || "closed");
+    device.setAttribute("data-flow", state.flow || "0");
+    device.setAttribute("data-note", state.note || "out");
+    device.setAttribute("data-talk", state.talk || "off");
+    device.setAttribute("data-nav", state.nav || "tasks");
+    device.classList.toggle("is-live", !!state.live);
+
+    var body = device.querySelector(".phone-body");
+    if (body) body.classList.toggle("is-zoom", !!state.zoom);
+
+    var cards = device.querySelectorAll("[data-card], .upnext");
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.remove("is-lit", "is-dim");
+      if (state.lit) {
+        if (cards[i].getAttribute("data-card") === state.lit || (state.lit === "upnext" && cards[i].classList.contains("upnext"))) {
+          cards[i].classList.add("is-lit");
+        } else if (state.dimOthers) {
+          cards[i].classList.add("is-dim");
+        }
+      }
+    }
+  }
+
+  if (!live) return;
+
+  if (reduce) {
+    document.documentElement.classList.add("story-static");
+    if (fallback) {
+      fallback.hidden = false;
+      var slots = fallback.querySelectorAll("[data-phone-slot]");
+      for (var s = 0; s < slots.length; s++) {
+        var beat = slots[s].getAttribute("data-phone-slot");
+        var state = { screen: "today" };
+        if (beat === "day") state = { screen: "today", lit: "weather", dimOthers: true };
+        if (beat === "yours") state = { screen: "today", layout: "yours" };
+        if (beat === "once") state = { screen: "recipe", flow: "2" };
+        if (beat === "plan") state = { screen: "plan" };
+        if (beat === "talk") state = { screen: "nav", dock: "tucked", panel: "open" };
+        if (beat === "milk") state = { screen: "nav", dock: "tucked", nav: "groceries", talk: "hold" };
+        if (beat === "morning") state = { screen: "lock", note: "in" };
+        if (beat === "start") state = { screen: "plus" };
+        clonePhone(slots[s], state);
+      }
+    }
+    window.addEventListener("resize", fitAllPhones);
+    return;
+  }
+
+  document.documentElement.classList.add("story-on");
+  live.hidden = false;
+  if (fallback) fallback.hidden = true;
+
+  var liveSlot = live.querySelector(".phone-fit");
+  clonePhone(liveSlot, { screen: "today", live: true });
+  var device = live.querySelector(".device");
+  var copies = live.querySelectorAll(".beat-copy");
+  var beats = live.querySelectorAll(".story-beat");
+  var track = live.querySelector(".story-track");
+  var pin = live.querySelector(".story-pin");
+  if (device) device.classList.add("is-live");
+
+  var order = ["hook", "day", "once", "plan", "talk", "morning", "start"];
+  var ticking = false;
+  var active = false;
+
+  function beatProgress() {
+    var total = 0;
+    var heights = [];
+    for (var i = 0; i < beats.length; i++) {
+      heights.push(beats[i].offsetHeight);
+      total += beats[i].offsetHeight;
+    }
+    var start = live.offsetTop;
+    var pinH = pin ? pin.offsetHeight : window.innerHeight;
+    var end = start + live.offsetHeight - pinH;
+    var y = window.scrollY || window.pageYOffset;
+    var traveled = Math.min(Math.max(y - start, 0), Math.max(1, end - start));
+    var scale = total ? (end - start) / total : 1;
+    var acc = 0;
+    for (var b = 0; b < heights.length; b++) {
+      var span = heights[b] * scale;
+      if (traveled <= acc + span || b === heights.length - 1) {
+        var local = span ? (traveled - acc) / span : 0;
+        return { index: b, local: Math.max(0, Math.min(1, local)), id: order[b] };
+      }
+      acc += span;
+    }
+    return { index: 0, local: 0, id: "hook" };
+  }
+
+  function showCopy(id) {
+    for (var i = 0; i < copies.length; i++) {
+      var on = copies[i].getAttribute("data-copy") === id;
+      copies[i].classList.toggle("is-on", on);
+      copies[i].setAttribute("aria-hidden", on ? "false" : "true");
+    }
+  }
+
+  function render() {
+    ticking = false;
+    var p = beatProgress();
+    var state = { screen: "today", live: true };
+    var copyId = p.id;
+
+    if (p.id === "hook") {
+      state.screen = "today";
+      var phone = live.querySelector(".phone-fit");
+      if (phone) {
+        var rise = Math.min(1, p.local / 0.28);
+        phone.style.transform = "translateY(" + ((1 - rise) * 28) + "px)";
+        phone.style.opacity = String(0.82 + rise * 0.18);
+      }
+    } else {
+      var phoneReset = live.querySelector(".phone-fit");
+      if (phoneReset) {
+        phoneReset.style.transform = "";
+        phoneReset.style.opacity = "";
+      }
+    }
+
+    if (p.id === "day") {
+      state.screen = "today";
+      if (p.local < 0.62) {
+        var lights = ["weather", "upnext", "food", "groceries", "money", "tasks"];
+        var idx = Math.min(lights.length - 1, Math.floor((p.local / 0.62) * lights.length));
+        state.lit = lights[idx];
+        state.dimOthers = true;
+        state.zoom = p.local > 0.08;
+        copyId = "day";
+      } else {
+        state.layout = "yours";
+        copyId = "yours";
+      }
+    }
+
+    if (p.id === "once") {
+      state.screen = "recipe";
+      state.flow = p.local < 0.28 ? "0" : p.local < 0.62 ? "1" : "2";
+    }
+
+    if (p.id === "plan") state.screen = "plan";
+
+    if (p.id === "talk") {
+      state.screen = "nav";
+      if (p.local < 0.22) {
+        state.dock = "open";
+        state.nav = "tasks";
+      } else if (p.local < 0.55) {
+        state.dock = "tucked";
+        state.panel = "open";
+        state.nav = "tasks";
+        copyId = "talk";
+      } else {
+        state.dock = "tucked";
+        state.nav = "groceries";
+        state.talk = "hold";
+        copyId = "milk";
+      }
+    }
+
+    if (p.id === "morning") {
+      state.screen = "lock";
+      state.note = p.local > 0.25 ? "in" : "out";
+    }
+
+    if (p.id === "start") state.screen = "plus";
+
+    applyState(device, state);
+    showCopy(copyId);
+  }
+
+  function onScroll() {
+    if (!active || ticking) return;
+    ticking = true;
+    requestAnimationFrame(render);
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      active = entries[0] && entries[0].isIntersecting;
+      if (active) onScroll();
+    }, { rootMargin: "20% 0px" });
+    io.observe(live);
+  } else {
+    active = true;
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () {
+    fitAllPhones();
+    onScroll();
+  });
+  fitAllPhones();
+  render();
+})();
