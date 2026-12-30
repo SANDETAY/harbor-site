@@ -14,6 +14,31 @@
     });
   }
 
+  var search = document.getElementById("support-search");
+  if (search) {
+    var items = document.querySelectorAll("[data-support-item]");
+    var empty = document.getElementById("support-empty");
+    var sections = document.querySelectorAll("[data-support-section]");
+
+    function filter() {
+      var q = (search.value || "").trim().toLowerCase();
+      var shown = 0;
+      for (var i = 0; i < items.length; i++) {
+        var text = items[i].textContent.toLowerCase();
+        var match = !q || text.indexOf(q) !== -1;
+        items[i].hidden = !match;
+        if (match) shown += 1;
+      }
+      for (var s = 0; s < sections.length; s++) {
+        var visible = sections[s].querySelector("[data-support-item]:not([hidden])");
+        sections[s].hidden = !visible;
+      }
+      if (empty) empty.hidden = shown !== 0;
+    }
+
+    search.addEventListener("input", filter);
+  }
+
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nodes = document.querySelectorAll(".reveal");
   if (!nodes.length) return;

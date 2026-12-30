@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — Harbor</title>
-  <meta name="description" content="Quick answers for Harbor on iPhone, plus how to email support.">
+  <title>Harbor Support: setup, calendar, food, billing, and privacy</title>
+  <meta name="description" content="How can we help? Answers for Harbor on iPhone, including the TestFlight beta, calendar, groceries, bills, Harbor Plus billing, and your data.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="/assets/harbor-mark.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -20,160 +20,188 @@
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Primary">
-        <a href="/#features">Features</a>
+        <a href="/features/">Features</a>
         <a href="/updates/">Updates</a>
         <a href="/support/">Support</a>
-        <a class="btn btn-small" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Get Harbor</a>
+        <a class="btn btn-small" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the beta</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="support-main">
     <div class="wrap">
-      <h1>How can we help?</h1>
-      <p class="lede">Find quick answers below, or email us at <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>.</p>
-      <nav class="support-nav" aria-label="Support sections">
-        <a href="#getting-started">Getting started</a>
-        <a href="#sharing">Sharing</a>
-        <a href="#calendar">Calendar</a>
-        <a href="#ai">AI assistants</a>
-        <a href="#backup">Backup</a>
-        <a href="#pro">Harbor Pro</a>
-        <a href="#account">Account and data</a>
-        <a href="#help">Still need help?</a>
-      </nav>
+      <div class="support-hero">
+        <h1>How can we help?</h1>
+        <p class="lede">Search the answers below, or email <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>.</p>
+        <label class="visually-hidden" for="support-search">Search support</label>
+        <div class="support-search">
+          <input id="support-search" type="search" placeholder="Search support" autocomplete="off">
+        </div>
+      </div>
 
-      <section class="support-block" id="getting-started">
+      <div class="topic-grid">
+        <a class="topic-card" href="#getting-started"><strong>Getting started</strong><span>The beta, accounts, and the free version.</span></a>
+        <a class="topic-card" href="#calendar"><strong>Calendar</strong><span>Which calendar Harbor uses, and how sync works.</span></a>
+        <a class="topic-card" href="#food"><strong>Food &amp; groceries</strong><span>Dinner, recipes, the grocery list, and pantry.</span></a>
+        <a class="topic-card" href="#money"><strong>Money</strong><span>Bills, subscriptions, budget, and spending.</span></a>
+        <a class="topic-card" href="#billing"><strong>Harbor Plus &amp; billing</strong><span>Trials, restore, cancel, and sharing.</span></a>
+        <a class="topic-card" href="#privacy"><strong>Privacy &amp; your data</strong><span>What stays on your iPhone, backup, and deletion.</span></a>
+      </div>
+
+      <p id="support-empty" class="fine" hidden>No matching answers. Try another search, or email support.</p>
+
+      <section class="support-block" id="getting-started" data-support-section>
         <h2>Getting started</h2>
-        <div class="qa">
-          <h3>Free vs Pro</h3>
-          <p>Free works privately on one iPhone with no account. It includes tasks, events, meals and recipes, groceries and pantry, bills and budget, gym and workouts, weather, the on-device anchor brain dump, and local JSON backup export. Harbor Pro adds cloud sync, household sharing, AI assistants, and iPhone Calendar sync. See <a href="/#pricing">Pricing</a>.</p>
+        <div class="qa" data-support-item>
+          <h3>How do I join the TestFlight beta?</h3>
+          <p>Harbor is in a free TestFlight beta for iPhone. Use the public TestFlight link: <a data-public-testflight data-public-testflight-label href="https://testflight.apple.com/join/17NqZMvN">testflight.apple.com/join/17NqZMvN</a>. You can also join the <a href="/waitlist/">waitlist</a>.</p>
         </div>
-        <div class="qa">
+        <div class="qa" data-support-item>
+          <h3>How do I leave the beta or send feedback?</h3>
+          <p>You can stop anytime. Send feedback by emailing <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>, or by using TestFlight's built-in feedback: take a screenshot and send it.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>Is Harbor free?</h3>
+          <p>Yes. Free Harbor includes your day at a glance, tasks, calendar, food, simple Money, and the Daily Brief summary. It's kept on your iPhone, and you don't need an account.</p>
+        </div>
+        <div class="qa" data-support-item>
           <h3>Do I need an account?</h3>
-          <p>Not for the free version. You only need an account for Harbor Pro features that sync or share. You can sign in with Apple or continue with email.</p>
+          <p>Not for the free version. Free Harbor is kept on your iPhone. An account is used for Harbor Plus features that sync or share.</p>
         </div>
-        <div class="qa">
+        <div class="qa" data-support-item>
           <h3>Do I need an AI assistant?</h3>
-          <p>No. Harbor is a complete household app on its own. Connecting an AI assistant is optional and part of Harbor Pro.</p>
+          <p>No. Harbor is fully useful on its own. Connecting an assistant is optional and part of Harbor Plus.</p>
         </div>
-        <div class="qa">
+        <div class="qa" data-support-item>
+          <h3>Can I talk to Harbor?</h3>
+          <p>Yes, and it's free. Hold the anchor, the round button at the center of the bottom bar, and say what you need. No AI setup is required.</p>
+        </div>
+        <div class="qa" data-support-item>
           <h3>Does free Harbor use the internet?</h3>
-          <p>Free Harbor keeps your household on the iPhone. It may use the internet for weather if you allow location, and for a barcode lookup with Open Food Facts. Cloud sync and sharing are Harbor Pro features.</p>
+          <p>Free Harbor keeps your household on the iPhone. It may use the internet for weather if you allow location, and for a barcode lookup with Open Food Facts. Cloud sync and sharing are Harbor Plus features.</p>
         </div>
       </section>
 
-      <section class="support-block" id="sharing">
-        <h2>Sharing with your household</h2>
-        <div class="qa">
-          <h3>How do I invite my partner or household?</h3>
-          <p>In Harbor, open Menu → Household → Invite someone. You can share a one-time invite link or copy a typed invite code. Invite links last 7 days and work once.</p>
-        </div>
-        <div class="qa">
-          <h3>Does my partner need their own subscription?</h3>
-          <p>One Harbor Pro subscription covers your invited partner at the household level—even if they aren't in your Apple Family Sharing group—and also supports Apple Family Sharing. Each person still uses Harbor on their own iPhone.</p>
-        </div>
-        <div class="qa">
-          <h3>My invite link doesn't work</h3>
-          <p>Invite links last 7 days and work once. Ask the household owner for a new link or the typed invite code. Open the link on the iPhone where Harbor is installed, then sign in if Harbor asks.</p>
-        </div>
-      </section>
-
-      <section class="support-block" id="calendar">
+      <section class="support-block" id="calendar" data-support-section>
         <h2>Calendar</h2>
-        <div class="qa">
-          <h3>How do I sync my calendar?</h3>
-          <p>With Harbor Pro, open Menu → Calendar sync → Sync with iPhone Calendar and allow calendar access. Any Google, iCloud, or Exchange calendar you have added in iOS Settings → Calendar can then show up in Harbor.</p>
+        <div class="qa" data-support-item>
+          <h3>Which calendar does Harbor use?</h3>
+          <p>The one you pick. Harbor reads from it and adds new events to it, so there's no separate Harbor calendar to check. Calendar sync is free. You can change it later in Settings.</p>
         </div>
-        <div class="qa">
+        <div class="qa" data-support-item>
           <h3>How do I turn calendar sync off?</h3>
           <p>Open Menu → Calendar sync and turn off Sync with iPhone Calendar. Turning sync off leaves the Harbor calendar and copied events in place unless you also choose to remove the Harbor calendar.</p>
         </div>
       </section>
 
-      <section class="support-block" id="ai">
-        <h2>AI assistants</h2>
-        <div class="qa">
-          <h3>How do I connect my AI assistant?</h3>
-          <p>Open Menu → AI agents, add an agent, and create a key. Harbor shows the key once. Paste that key into the AI you already use. See the in-app connect guide for the full steps.</p>
+      <section class="support-block" id="food" data-support-section>
+        <h2>Food &amp; groceries</h2>
+        <div class="qa" data-support-item>
+          <h3>What does Food include?</h3>
+          <p>Free Harbor includes groceries, dinners, recipes, and pantry.</p>
         </div>
-        <div class="qa">
-          <h3>What does "bring your own AI" mean?</h3>
-          <p>Harbor works with assistants you connect and pay for yourself. Harbor does not include a bundled assistant subscription. You stay in control of which assistants you connect.</p>
+        <div class="qa" data-support-item>
+          <h3>Can a recipe fill the grocery list?</h3>
+          <p>Yes. Tonight's dinner is one tap from its recipe, and a recipe's ingredients can go straight onto the grocery list.</p>
         </div>
-        <div class="qa">
-          <h3>How do I talk to my assistant?</h3>
-          <p>Press and hold the anchor button to talk straight to your assistant and hear its reply. An assistant must be connected and turned on for the anchor.</p>
+      </section>
+
+      <section class="support-block" id="money" data-support-section>
+        <h2>Money</h2>
+        <div class="qa" data-support-item>
+          <h3>What does simple Money include?</h3>
+          <p>Bills, subscriptions, a simple monthly budget, and manual spending. Your home screen can show what's left this month and the next bill due.</p>
         </div>
-        <div class="qa">
-          <h3>Does Harbor record my voice?</h3>
-          <p>Harbor turns what you say into text on your iPhone. Only that text is sent to your connected assistant. The audio never leaves your phone.</p>
+        <div class="qa" data-support-item>
+          <h3>Can I hide Money?</h3>
+          <p>Yes. You can hide Money during setup or later from the Tile Library, where you add or remove cards.</p>
         </div>
-        <div class="qa">
-          <h3>How do I disconnect an assistant?</h3>
-          <p>Open Menu → AI agents, choose the assistant, and delete or switch it off. A disconnected assistant cannot add anything new. You can disconnect one anytime.</p>
+        <div class="qa" data-support-item>
+          <h3>What is advanced Money?</h3>
+          <p>Harbor Plus adds bank statement import, split transactions, debts, paycheck splits, charts, and shared budgets.</p>
         </div>
-        <div class="qa">
+      </section>
+
+      <section class="support-block" id="billing" data-support-section>
+        <h2>Harbor Plus &amp; billing</h2>
+        <div class="qa" data-support-item>
+          <h3>How much does Harbor Plus cost?</h3>
+          <p>$39.99 a year or $4.99 a month. One plan covers up to 6 signed-in people.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>How do free trials work?</h3>
+          <p>The yearly plan includes 14 days free. The monthly plan includes 7 days free. A free trial converts to a paid subscription unless it is canceled at least 24 hours before the trial ends. Apple bills the trial through your Apple ID.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>How do I manage or cancel a subscription?</h3>
+          <p>On your iPhone, open Settings, tap your name, tap Subscriptions, choose Harbor, and cancel. You'll keep Plus until the end of the period you paid for. Apple's guide is at <a href="https://support.apple.com/en-us/HT202039">support.apple.com/HT202039</a>.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>How do I restore a purchase?</h3>
+          <p>Use Restore Purchases on the paywall, or open Menu → Harbor Plus → Restore Purchases, while signed in with the same Apple ID that bought Harbor Plus.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>How do I get a refund?</h3>
+          <p>Apple handles App Store refunds. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>Can I share with my partner for free?</h3>
+          <p>Household sharing is part of Harbor Plus. One plan covers up to 6 signed-in people.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>How do I invite someone?</h3>
+          <p>In Harbor, open Menu → Household → Invite someone. You can share a one-time invite link or copy a typed invite code. Invite links last 7 days and work once.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>My invite link doesn't work</h3>
+          <p>Invite links last 7 days and work once. Ask the household owner for a new link or the typed invite code. Open the link on the iPhone where Harbor is installed, then sign in if Harbor asks.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>How do I connect an AI assistant?</h3>
+          <p>Connecting an assistant is optional and part of Harbor Plus. Open Menu → AI agents, add an agent, and create a key. Harbor shows the key once. Paste that key into the AI you already use.</p>
+        </div>
+        <div class="qa" data-support-item>
           <h3>Keep your keys private</h3>
           <p>Harbor shows each household key once. Do not post a key, email it to someone you do not trust, or paste it into a public chat. If a key may have leaked, make a new key in Harbor. The old key stops working.</p>
         </div>
       </section>
 
-      <section class="support-block" id="backup">
-        <h2>Backup</h2>
-        <div class="qa">
-          <h3>How do I back up my Harbor data?</h3>
-          <p>Open Menu → Sync and backup → Back up now. The free version includes this on-device JSON backup export. Harbor writes a local file named Harbor-Backup-YYYY-MM-DD.json and opens the iOS share sheet so you can save it to Files, iCloud Drive, or AirDrop. Harbor does not keep a server copy of that file.</p>
-        </div>
-      </section>
-
-      <section class="support-block" id="pro">
-        <h2>Harbor Pro subscriptions</h2>
-        <div class="qa">
-          <h3>How do I start a free trial?</h3>
-          <p>Harbor Pro is $4.99/month with a 7-day free trial, or $39.99/year with a 14-day free trial. Start the trial from the Harbor Pro paywall in the app. Apple bills the trial through your Apple ID.</p>
-        </div>
-        <div class="qa">
-          <h3>How do I manage or cancel Harbor Pro?</h3>
-          <p>On your iPhone, open Settings, tap your name, tap Subscriptions, choose Harbor, and cancel. You'll keep Pro until the end of the period you paid for.</p>
-        </div>
-        <div class="qa">
-          <h3>How do I restore a purchase?</h3>
-          <p>Use Restore Purchases on the paywall, or open Menu → Harbor Pro → Restore Purchases, while signed in with the same Apple ID that bought Harbor Pro.</p>
-        </div>
-        <div class="qa">
-          <h3>How do I get a refund?</h3>
-          <p>Apple handles App Store refunds. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-        </div>
-        <div class="qa">
-          <h3>I was charged after my trial</h3>
-          <p>A free trial converts to a paid subscription unless it is canceled at least 24 hours before the trial ends. Check Settings → your name → Subscriptions. For a refund, use reportaproblem.apple.com.</p>
-        </div>
-      </section>
-
-      <section class="support-block" id="account">
-        <h2>Your account and data</h2>
-        <div class="qa">
+      <section class="support-block" id="privacy" data-support-section>
+        <h2>Privacy &amp; your data</h2>
+        <div class="qa" data-support-item>
           <h3>Where is my data stored?</h3>
-          <p>In the free version, on your iPhone. If you use Harbor Pro cloud features, your synced and shared information is stored in Harbor's secure cloud, hosted in the United States. We don't sell your data. See the <a href="/privacy/">Privacy Policy</a>.</p>
+          <p>In the free version, on your iPhone. If you use Harbor Plus cloud features, synced and shared information is stored in Harbor's secure cloud, hosted in the United States. We don't sell your data. See the <a href="/privacy/">Privacy Policy</a>.</p>
         </div>
-        <div class="qa">
+        <div class="qa" data-support-item>
+          <h3>How do I back up my Harbor data?</h3>
+          <p>The free version includes a local JSON backup. Open Menu → Sync and backup → Back up now. Harbor writes a local file named Harbor-Backup-YYYY-MM-DD.json and opens the iOS share sheet so you can save it to Files, iCloud Drive, or AirDrop. Harbor does not keep a server copy of that file.</p>
+        </div>
+        <div class="qa" data-support-item>
+          <h3>Does Harbor record my voice?</h3>
+          <p>Harbor turns what you say into text on your iPhone. The audio never leaves your phone. If you connect an assistant, only that text is sent to the assistant.</p>
+        </div>
+        <div class="qa" data-support-item>
           <h3>What are usage stats?</h3>
-          <p>Usage stats are counts kept on this phone, such as time in app, tasks completed, and workouts logged. Signed-in counts can sync. Open Menu → Usage stats. If the household owner turns on sharing, other members can see counts, not names or notes.</p>
+          <p>Usage stats are counts kept on this phone, such as time in app and tasks completed. Signed-in counts can sync. Open Menu → Usage stats. If the household owner turns on sharing, other members can see counts, not names or notes.</p>
         </div>
-        <div class="qa">
+        <div class="qa" data-support-item>
           <h3>How do I delete my account and data?</h3>
-          <p>In Harbor, open Menu → Account → Delete account, below Sign out. Deleting your account permanently removes your cloud data, including briefs, saved voice transcripts, assistant keys, and usage counts. If other people remain in the household, the shared household stays. If you are the only member, the household is deleted. Deleting the account does not cancel an Apple subscription.</p>
+          <p>In Harbor, open Menu → Account → Delete account, below Sign out. Deleting your account permanently removes your cloud data. If other people remain in the household, the shared household stays. If you are the only member, the household is deleted. Deleting the account does not cancel an Apple subscription.</p>
         </div>
-        <div class="qa">
+        <div class="qa" data-support-item>
           <h3>Can I delete my data without the app?</h3>
           <p>Email <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a> from the address on the account and ask us to delete it. Include enough detail for us to find the account. We may ask you to confirm the request.</p>
         </div>
+        <div class="qa" data-support-item>
+          <h3>Where can I read the policies?</h3>
+          <p>See the <a href="/privacy/">Privacy Policy</a> and the <a href="/terms/">Terms of Use</a>.</p>
+        </div>
       </section>
 
-      <section class="support-block" id="help">
+      <section class="contact-block" id="help">
         <h2>Still need help?</h2>
         <p>Email <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a>. Include the iPhone model, Harbor version, what you were trying to do, and a screenshot if you can. Do not send passwords, household keys, or payment details.</p>
+        <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
       </section>
     </div>
   </main>
@@ -189,6 +217,7 @@
         <a href="/terms/">Terms</a>
         <a href="/support/">Support</a>
         <a href="/updates/">Updates</a>
+        <a href="/features/">Features</a>
         <a href="/waitlist/">Join the waitlist</a>
       </div>
       <p>Contact: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a></p>

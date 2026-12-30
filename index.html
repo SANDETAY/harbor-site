@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harbor: Fewer decisions. A calmer home.</title>
-  <meta name="description" content="Harbor puts your next event, tonight's dinner, groceries, bills, and today's tasks in one place on your iPhone, and they share what they know, so you don't have to keep it all in your head.">
+  <meta name="description" content="Harbor puts your next event, tonight's dinner, groceries, bills, and today's tasks in one place on your iPhone. Free to start.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="/assets/harbor-mark.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/phone.css">
+  <link rel="stylesheet" href="/assets/story.css">
   <meta property="og:title" content="Harbor: Fewer decisions. A calmer home.">
   <meta property="og:description" content="Harbor puts your next event, tonight's dinner, groceries, bills, and today's tasks in one place on your iPhone.">
   <meta property="og:image" content="https://harborlife.app/assets/og-home.png">
@@ -22,7 +24,7 @@
   <meta name="twitter:description" content="Harbor puts your next event, tonight's dinner, groceries, bills, and today's tasks in one place on your iPhone.">
   <meta name="twitter:image" content="https://harborlife.app/assets/og-home.png">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -32,230 +34,164 @@
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Primary">
-        <a href="#features">Features</a>
+        <a href="/features/">Features</a>
         <a href="/updates/">Updates</a>
         <a href="/support/">Support</a>
-        <a class="btn btn-small" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Get Harbor</a>
+        <a class="btn btn-small" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the beta</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Harbor for iPhone · Free to start</p>
-        <h1>Fewer decisions. A calmer home.</h1>
-        <p class="lede">Harbor puts your next event, tonight's dinner, groceries, bills, and today's tasks in one place on your iPhone, and they share what they know, so you don't have to keep it all in your head.</p>
-        <div class="hero-actions">
-          <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
-          <a class="btn btn-ghost" href="/waitlist/">Join the waitlist</a>
-          <a href="/updates/">See what's new</a>
-        </div>
-        <p class="fine">Free to use on your own iPhone. No account needed. No AI setup needed.</p>
-        <div class="shot-stage reveal is-in">
-          <img class="shot" src="/images/harbor-default-today.png" width="1400" height="1494" alt="Harbor Today screen in mint and charcoal, showing Grocery pickup at 3:30 PM, tasks, tonight's Turkey Skillet, calendar, groceries, money left, and weather.">
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter chapter-alt reveal" id="features">
-      <div class="wrap chapter-head">
-        <h2>Built for everyday working families.</h2>
-        <p class="section-copy">Harbor is made to help with three everyday habits: spending, eating, and putting things off. It does that by taking small decisions out of your day, like what's for dinner, what to buy, and what's due, so there's less to keep track of.</p>
-        <div class="shot-stage">
-          <img class="shot" src="/images/harbor-default-today.png" width="1400" height="1494" alt="Harbor default home screen with Grocery pickup at 3:30 PM at the top." loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter reveal" id="glance">
-      <div class="wrap">
-        <div class="chapter-head">
-          <h2>Open Harbor and see your day.</h2>
-          <p class="section-copy">The first thing you see is what's next, like "Grocery pickup · 3:30 PM". Below it: today's tasks, tonight's dinner, the next thing on the calendar, what's on the grocery list, what's left in the budget, and the weather.</p>
-        </div>
-        <div class="shot-stage">
-          <img class="shot" src="/images/harbor-default-today.png" width="1400" height="1494" alt="Harbor Today screen with Up Next, Food, and Money cards." loading="lazy">
-        </div>
-        <ul class="callout-row">
-          <li>Up Next</li>
-          <li>Food</li>
-          <li>Money</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="chapter chapter-alt reveal" id="daily-brief">
-      <div class="wrap">
-        <div class="chapter-head">
-          <h2>Your day, summed up in a sentence.</h2>
-          <p class="section-copy">The Daily Brief is a short summary of your day, like "A busy afternoon, with rain after 4," plus how many tasks and events you have. It's free. With Harbor Plus, it can also tell you when to leave and what to bring.</p>
-        </div>
-        <div class="shot-stage shot-wide">
-          <img class="shot" src="/images/harbor-brief12.png" width="1600" height="448" alt="Daily Brief cards: the free summary, a Harbor Plus leave-by time, and a Harbor Plus brief with an agent note." loading="lazy">
-        </div>
-        <ul class="callout-row">
-          <li>Free</li>
-          <li>Leave by 3:10 <span class="plus-tag">PLUS</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="chapter reveal" id="shares">
-      <div class="wrap">
-        <div class="split">
-          <div class="split-copy">
-            <h2>Add it once. It shows up where you need it.</h2>
-            <p class="section-copy">Tonight's dinner is one tap from its recipe, and a recipe's ingredients can go straight onto the grocery list. Bills and subscriptions sit right next to today's tasks, so you see what's due without opening a separate app. With Harbor Plus, the same recipes also feed Macros.</p>
+    <section class="story-live" id="story-live" hidden>
+      <div class="story-pin">
+        <div class="story-stage">
+          <div class="phone-fit" aria-hidden="true">
+            <div class="device" id="phone-live" data-screen="today" data-layout="default" data-dock="open">
+              <!-- filled from template by story.js if needed; markup inlined below via noscript-safe include -->
+            </div>
           </div>
-          <div class="shot-stage">
-            <img class="shot" src="/images/harbor-theme-food.png" width="1400" height="1494" alt="Harbor Food screen with tonight's Turkey Skillet and a + Groceries button." loading="lazy">
-          </div>
-        </div>
-        <div class="shot-stage" style="margin-top:2rem">
-          <img class="shot" src="/images/harbor-default-today.png" width="1400" height="1494" alt="Harbor Today screen showing Money and Tasks side by side." loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter chapter-alt reveal" id="yours">
-      <div class="wrap">
-        <div class="chapter-head">
-          <h2>Show only what your home uses.</h2>
-          <p class="section-copy">Your first screen is made of cards, small panels that each show one part of your home, like today's tasks or tonight's dinner. In the Tile Library, where you add or remove cards, choose which cards appear. Start with Weather, Calendar, Tasks, your budget, Groceries, and tonight's dinner, or swap in what matters to you. Don't use Money? Hide it. With Harbor Plus, each one comes in two extra styles that show more at a glance.</p>
-        </div>
-        <div class="pair">
-          <div class="shot-stage">
-            <img class="shot" src="/images/harbor-tile-library-all.png" width="1400" height="2576" alt="Harbor Tile Library showing card styles for Tasks, Calendar, Food, Groceries, Money, Weather, Gym, Macros, Pantry, Daily Brief, and Household." loading="lazy">
-          </div>
-          <div class="shot-stage">
-            <img class="shot" src="/images/harbor-theme-today-v2.png" width="1400" height="1494" alt="Harbor Today screen after choosing cards, with Tasks, Food, Money, Macros, Calendar, and Gym." loading="lazy">
+          <div class="story-copy">
+            <article class="beat-copy is-on" data-copy="hook">
+              <p class="eyebrow">Harbor for iPhone · Free to start</p>
+              <h1>Fewer decisions. A calmer home.</h1>
+              <p class="section-copy">Harbor puts your next event, tonight's dinner, groceries, bills, and today's tasks in one place.</p>
+              <div class="hero-actions">
+                <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
+              </div>
+              <p class="fine">Free to start.</p>
+              <p class="wait-link"><a href="/waitlist/">Join the waitlist</a></p>
+            </article>
+            <article class="beat-copy" data-copy="day" aria-hidden="true">
+              <h2>Your day, on one screen.</h2>
+              <p class="section-copy">Weather, what's next, tonight's dinner, groceries, bills, and today's tasks.</p>
+            </article>
+            <article class="beat-copy" data-copy="yours" aria-hidden="true">
+              <h2>Make it yours.</h2>
+              <p class="section-copy">Your first screen is made of cards, small panels you can swap to show what your home uses.</p>
+            </article>
+            <article class="beat-copy" data-copy="once" aria-hidden="true">
+              <h2>Add it once.</h2>
+              <p class="section-copy">Pick dinner once. The ingredients go straight to your grocery list.</p>
+              <div class="hero-actions">
+                <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
+              </div>
+              <p class="wait-link"><a href="/waitlist/">Join the waitlist</a></p>
+            </article>
+            <article class="beat-copy" data-copy="plan" aria-hidden="true">
+              <h2>Dinner, sorted. Bills, remembered.</h2>
+              <p class="section-copy">Plan tonight's dinner, and the grocery list is one tap away.</p>
+              <p class="section-copy">Bills and subscriptions sit in one place with their due dates.</p>
+            </article>
+            <article class="beat-copy" data-copy="talk" aria-hidden="true">
+              <h2>One tap, or hold to talk.</h2>
+              <p class="section-copy">Tap the anchor, the round button at the bottom, to see every part of Harbor.</p>
+            </article>
+            <article class="beat-copy" data-copy="milk" aria-hidden="true">
+              <h2>One tap, or hold to talk.</h2>
+              <p class="section-copy">Hold the anchor and say "add milk." Milk goes on the grocery list. It's free, and it needs no AI setup.</p>
+            </article>
+            <article class="beat-copy" data-copy="morning" aria-hidden="true">
+              <h2>A morning note.</h2>
+              <p class="section-copy">The Daily Brief is a short summary of your day, like "Busy afternoon, but dinner's covered." It's free.</p>
+            </article>
+            <article class="beat-copy" data-copy="start" aria-hidden="true">
+              <h2>Start free. Add more if you want.</h2>
+              <p class="section-copy">Harbor Plus adds backup and sync, sharing with up to 6 people, Gym, Macros, advanced Money, and extra card styles.</p>
+              <div class="price-mini">
+                <p>$39.99/yr with 14 days free, or $4.99/mo with 7 days free.</p>
+              </div>
+              <div class="hero-actions">
+                <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
+              </div>
+              <p class="wait-link"><a href="/waitlist/">Join the waitlist</a></p>
+            </article>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="chapter chapter-dark reveal" id="liquid-glass">
-      <div class="wrap">
-        <div class="chapter-head">
-          <h2>Clear, calm, and easy on the eyes.</h2>
-          <p class="section-copy">Harbor uses Apple's Liquid Glass look on the bar at the bottom and on buttons, so the controls feel light and stay out of the way. Scroll down and the bar tucks itself away; scroll up and it comes back.</p>
-        </div>
-        <div class="shot-stage">
-          <img class="shot" src="/images/harbor-liquid-dock.png" width="1400" height="1494" alt="Harbor Tasks screen in mint and charcoal with the Liquid Glass bottom bar." loading="lazy">
-        </div>
+      <div class="story-track" aria-hidden="true">
+        <div class="story-beat" data-beat="hook"></div>
+        <div class="story-beat" data-beat="day"></div>
+        <div class="story-beat" data-beat="once"></div>
+        <div class="story-beat" data-beat="plan"></div>
+        <div class="story-beat" data-beat="talk"></div>
+        <div class="story-beat" data-beat="morning"></div>
+        <div class="story-beat" data-beat="start"></div>
       </div>
     </section>
 
-    <section class="chapter reveal" id="getting-around">
-      <div class="wrap split">
-        <div class="split-copy">
-          <h2>Everything is one tap away.</h2>
-          <p class="section-copy">The bar at the bottom keeps Today, Tasks, and Food within reach, plus Search for anything in Harbor. Tap the anchor button in the middle to see every part of Harbor, and pin the two you use most. Hold the anchor button to talk to Harbor, and it's free.</p>
-        </div>
-        <div class="shot-stage">
-          <img class="shot" src="/images/harbor-liquid-panel.png" width="1400" height="1494" alt="Harbor Where to? panel opened from the anchor button, with Today, Tasks, Calendar, Food, Money, Gym, Macros, and Menu." loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter chapter-alt reveal" id="dinner">
-      <div class="wrap split reverse">
-        <div class="shot-stage">
-          <img class="shot" src="/images/harbor-theme-food.png" width="1400" height="1494" alt="Harbor Food Dinners tab with tonight's Turkey Skillet and the rest of the week." loading="lazy">
-        </div>
-        <div class="split-copy">
-          <h2>Dinner's handled.</h2>
-          <p class="section-copy">Plan tonight and the rest of the week, keep your favorite recipes, and see what's already in the pantry. When dinner is planned, the grocery list is one tap away.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter reveal" id="bills">
-      <div class="wrap split">
-        <div class="split-copy">
-          <h2>Bills, remembered.</h2>
-          <p class="section-copy">Keep track of bills and subscriptions, set a simple monthly budget, and add spending by hand. Your home screen shows what's left this month and the next bill due.</p>
-        </div>
-        <div class="shot-stage">
-          <img class="shot" src="/images/harbor-plus-ribbon2.png" width="1400" height="1494" alt="Harbor Tile Library Money cards showing the budget ring and upcoming bills." loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter chapter-dark reveal" id="plus">
-      <div class="wrap">
-        <div class="split">
-          <div class="split-copy">
-            <h2>Harbor Plus: one plan for your whole household.</h2>
-            <p class="section-copy">Everything in free Harbor, plus backup and sync, sharing with up to 6 people, and more ways to see your day.</p>
-            <ul class="plus-list">
-              <li><strong>Backup and sync.</strong> Your information is backed up and stays with you if you switch iPhones.</li>
-              <li><strong>Share with your household.</strong> Up to 6 signed-in people see the same lists and plans.</li>
-              <li><strong>More layouts.</strong> Two extra styles for each part of your home screen, each showing more at a glance.</li>
-              <li><strong>Bonus features.</strong> Gym, Macros, and more.</li>
-              <li><strong>Advanced Money.</strong> Import a bank statement and have purchases sorted for you, split transactions, track debts, split paychecks, see charts, and share budgets.</li>
-              <li><strong>Connect an AI assistant.</strong> Optional. Let an assistant you already use add and update things for you.</li>
-              <li><strong>More themes.</strong> Harbor Blue and Harbor Brass.</li>
-            </ul>
+    <section class="story-fallback" id="story-fallback">
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="hook" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">Harbor for iPhone · Free to start</p>
+          <h1>Fewer decisions. A calmer home.</h1>
+          <p class="section-copy">Harbor puts your next event, tonight's dinner, groceries, bills, and today's tasks in one place.</p>
+          <div class="hero-actions">
+            <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
           </div>
-          <div class="shot-stage">
-            <img class="shot" src="/images/harbor-plus-menu.png" width="1400" height="1494" alt="Harbor Plus screen with yearly and monthly plans, a free trial, and the list of Plus features." loading="lazy">
+          <p class="fine">Free to start.</p>
+          <p class="wait-link"><a href="/waitlist/">Join the waitlist</a></p>
+        </div>
+      </article>
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="day" aria-hidden="true"></div>
+        <div>
+          <h2>Your day, on one screen.</h2>
+          <p class="section-copy">Weather, what's next, tonight's dinner, groceries, bills, and today's tasks.</p>
+        </div>
+      </article>
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="yours" aria-hidden="true"></div>
+        <div>
+          <h2>Make it yours.</h2>
+          <p class="section-copy">Your first screen is made of cards, small panels you can swap to show what your home uses.</p>
+        </div>
+      </article>
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="once" aria-hidden="true"></div>
+        <div>
+          <h2>Add it once.</h2>
+          <p class="section-copy">Pick dinner once. The ingredients go straight to your grocery list.</p>
+          <div class="hero-actions">
+            <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
           </div>
         </div>
-      </div>
+      </article>
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="plan" aria-hidden="true"></div>
+        <div>
+          <h2>Dinner, sorted. Bills, remembered.</h2>
+          <p class="section-copy">Plan tonight's dinner, and the grocery list is one tap away. Bills and subscriptions sit in one place with their due dates.</p>
+        </div>
+      </article>
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="talk" aria-hidden="true"></div>
+        <div>
+          <h2>One tap, or hold to talk.</h2>
+          <p class="section-copy">Tap the anchor, the round button at the bottom, to see every part of Harbor. Hold it and say "add milk." Milk goes on the grocery list. It's free, and it needs no AI setup.</p>
+        </div>
+      </article>
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="morning" aria-hidden="true"></div>
+        <div>
+          <h2>A morning note.</h2>
+          <p class="section-copy">The Daily Brief is a short summary of your day, like "Busy afternoon, but dinner's covered." It's free.</p>
+        </div>
+      </article>
+      <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="start" aria-hidden="true"></div>
+        <div>
+          <h2>Start free. Add more if you want.</h2>
+          <p class="section-copy">Harbor Plus adds backup and sync, sharing with up to 6 people, Gym, Macros, advanced Money, and extra card styles. $39.99/yr with 14 days free, or $4.99/mo with 7 days free.</p>
+          <div class="hero-actions">
+            <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section class="chapter reveal" id="pricing">
-      <div class="wrap">
-        <div class="chapter-head">
-          <h2>Free and Harbor Plus</h2>
-        </div>
-        <div class="price-grid">
-          <article class="price-card">
-            <h3>Free</h3>
-            <p class="price-amount">$0</p>
-            <p class="fine">Today, Tasks, Calendar, Food, simple Money, and the Daily Brief summary.</p>
-          </article>
-          <article class="price-card plus">
-            <h3>Harbor Plus</h3>
-            <p class="price-amount">$39.99/year or $4.99/month</p>
-            <p class="fine">14 days on yearly · 7 days on monthly. One plan covers up to 6 signed-in people.</p>
-          </article>
-        </div>
-        <div class="price-table-wrap">
-          <table class="price-table">
-            <caption class="visually-hidden">Free and Harbor Plus comparison</caption>
-            <thead>
-              <tr>
-                <th scope="col"></th>
-                <th scope="col">Free</th>
-                <th scope="col">Harbor Plus</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Price</th><td>$0</td><td>$39.99/year or $4.99/month</td></tr>
-              <tr><th scope="row">Free trial</th><td>—</td><td>14 days on yearly · 7 days on monthly</td></tr>
-              <tr><th scope="row">Today, Tasks, Calendar, Food (groceries, dinners, recipes, pantry)</th><td>✓</td><td>✓</td></tr>
-              <tr><th scope="row">Simple Money (bills, subscriptions, simple monthly budget, manual spending)</th><td>✓</td><td>✓</td></tr>
-              <tr><th scope="row">Daily Brief summary</th><td>✓</td><td>✓ (plus heads-up with leave-by time)</td></tr>
-              <tr><th scope="row">iPhone calendar sync (reads your calendar and adds events to it)</th><td>✓</td><td>✓</td></tr>
-              <tr><th scope="row">Hold the anchor button to talk to Harbor</th><td>✓</td><td>✓</td></tr>
-              <tr><th scope="row">Kept on your iPhone, no account needed</th><td>✓</td><td></td></tr>
-              <tr><th scope="row">Backup and sync across iPhones</th><td></td><td>✓</td></tr>
-              <tr><th scope="row">Household sharing (up to 6 signed-in people)</th><td></td><td>✓</td></tr>
-              <tr><th scope="row">Gym, Macros, and other bonus features</th><td></td><td>✓</td></tr>
-              <tr><th scope="row">Two extra styles for each part of your home screen</th><td></td><td>✓</td></tr>
-              <tr><th scope="row">Advanced Money</th><td></td><td>✓</td></tr>
-              <tr><th scope="row">Connect an AI assistant</th><td></td><td>✓</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="price-notes">One Harbor Plus plan covers up to 6 signed-in people. Payment is charged to your Apple ID. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in your iPhone's Settings → Subscriptions.</p>
-      </div>
-    </section>
-
-    <section class="chapter chapter-alt faq reveal" id="faq">
+    <section class="chapter faq after-story" id="faq">
       <div class="wrap">
         <div class="chapter-head">
           <h2>FAQ</h2>
@@ -299,14 +235,11 @@
       </div>
     </section>
 
-    <section class="closing reveal">
+    <section class="closing">
       <div class="wrap">
         <h2>Start with today.</h2>
         <p class="section-copy">Harbor is free to use on your own iPhone. Upgrade to Harbor Plus only if you want backup, sharing, and more.</p>
-        <div class="hero-actions">
-          <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
-          <a class="btn btn-ghost" href="/waitlist/">Join the waitlist</a>
-        </div>
+        <p class="fine">Free to use on your own iPhone. No account needed. No AI setup needed.</p>
       </div>
     </section>
   </main>
@@ -322,14 +255,211 @@
         <a href="/terms/">Terms</a>
         <a href="/support/">Support</a>
         <a href="/updates/">Updates</a>
+        <a href="/features/">Features</a>
         <a href="/waitlist/">Join the waitlist</a>
       </div>
       <p>Contact: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a></p>
       <p>© 2027 [Harbor LLC name TBD]. Harbor is not affiliated with Apple. Apple, iPhone, App Store, TestFlight, and Family Sharing are trademarks of Apple Inc.</p>
     </div>
   </footer>
+
+  <template id="phone-template">
+    <div class="phone-fit">
+      <div class="device" data-screen="today" data-layout="default" data-dock="open" data-panel="closed" data-flow="0" data-note="out" data-talk="off" data-nav="tasks">
+        <div class="device-screen">
+          <div class="phone-status"><span>9:41</span><span>5G</span></div>
+          <div class="phone-island"></div>
+
+          <div class="pscreen pscreen-today">
+            <div class="phone-plus" aria-hidden="true">+</div>
+            <div class="phone-body">
+              <h2 class="phone-title">Today</h2>
+              <p class="phone-sub">Good afternoon · Wednesday, Dec 30</p>
+              <div class="upnext" data-card="upnext">
+                <div>
+                  <small>UP NEXT</small>
+                  <strong>Grocery pickup</strong>
+                </div>
+                <div class="when"><b>3:30 PM</b><span>in 54 min</span></div>
+              </div>
+              <div class="card-grid">
+                <article class="pcard" data-card="tasks">
+                  <h3>Tasks</h3>
+                  <p class="big">3 left</p>
+                  <ul>
+                    <li><i class="dot-o"></i> Call plumber</li>
+                    <li><i class="dot-o"></i> Fold laundry</li>
+                  </ul>
+                  <div class="bars"><i class="on"></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="pcard food-card" data-card="food">
+                  <img src="/images/skillet.jpg" alt="">
+                  <div class="food-copy">
+                    <h3>Food</h3>
+                    <p class="dish">Turkey Skillet</p>
+                    <p class="meta">Tonight · 6:30 PM</p>
+                    <span class="pill">30 min</span>
+                  </div>
+                </article>
+                <article class="pcard" data-card="calendar">
+                  <h3>Calendar</h3>
+                  <div class="cal-date">
+                    <div class="d"><span>WED</span><b>30</b></div>
+                    <div><b>Soccer</b><p class="meta">5:00 PM</p></div>
+                  </div>
+                  <p class="meta">Dinner out · 7:30</p>
+                  <p class="meta">3 events today</p>
+                </article>
+                <article class="pcard" data-card="groceries">
+                  <h3>Groceries</h3>
+                  <p class="big">8 items</p>
+                  <ul>
+                    <li><i class="dot-o"></i> Milk</li>
+                    <li><i class="dot-o"></i> Eggs</li>
+                  </ul>
+                </article>
+                <article class="pcard" data-card="money">
+                  <h3>Money</h3>
+                  <div class="money-ring"><span>$1,240<br>left</span></div>
+                  <p class="meta">Electric due Fri</p>
+                </article>
+                <article class="pcard" data-card="weather">
+                  <h3>Weather</h3>
+                  <p class="weather-temp">64°</p>
+                  <p class="meta">H 71° · L 52°</p>
+                  <span class="rain-pill">Rain after 4</span>
+                </article>
+              </div>
+            </div>
+            <div class="dock">
+              <span class="on">⌂</span><span>☰</span>
+              <span class="anchor-btn"><i></i></span>
+              <span>🍽</span><span>⌕</span>
+            </div>
+          </div>
+
+          <div class="pscreen pscreen-recipe">
+            <div class="phone-body">
+              <div class="recipe-hero">
+                <img src="/images/skillet.jpg" alt="">
+                <div class="cap"><small>TONIGHT</small><strong>Turkey Skillet</strong></div>
+              </div>
+              <p class="block-label">FROM THE RECIPE</p>
+              <div class="list-card">
+                <div class="row-item ing"><i class="dot-o"></i><div><b>Ground turkey</b><span>From Turkey Skillet</span></div></div>
+                <div class="row-item ing"><i class="dot-o"></i><div><b>Bell peppers</b><span>From Turkey Skillet</span></div></div>
+                <div class="row-item ing"><i class="dot-o"></i><div><b>Onion</b><span>From Turkey Skillet</span></div></div>
+              </div>
+              <p class="block-label">GROCERIES</p>
+              <div class="list-card">
+                <div class="row-item g-item"><i class="dot-o"></i><div><b>Ground turkey</b><span>From Turkey Skillet</span></div><em>1</em></div>
+                <div class="row-item g-item"><i class="dot-o"></i><div><b>Bell peppers</b><span>From Turkey Skillet</span></div><em>2</em></div>
+                <div class="row-item g-item"><i class="dot-o"></i><div><b>Onion</b><span>From Turkey Skillet</span></div><em>1</em></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pscreen pscreen-plan">
+            <div class="phone-body">
+              <h2 class="phone-title">Food</h2>
+              <p class="phone-sub">Tonight and what's due</p>
+              <div class="recipe-hero">
+                <img src="/images/skillet.jpg" alt="">
+                <div class="cap"><small>TONIGHT</small><strong>Turkey Skillet</strong></div>
+              </div>
+              <p class="block-label">BILLS</p>
+              <div class="list-card">
+                <div class="row-item"><i class="dot-o"></i><div><b>Electric</b><span>Due Friday</span></div><span class="bill-amt">$142</span></div>
+                <div class="row-item"><i class="dot-o"></i><div><b>Water</b><span>Due Jan 8</span></div><span class="bill-amt">$68</span></div>
+                <div class="row-item"><i class="dot-o"></i><div><b>Streaming</b><span>Due Jan 12 · Subscription</span></div><span class="bill-amt">$15</span></div>
+              </div>
+            </div>
+            <div class="dock">
+              <span>⌂</span><span>☰</span>
+              <span class="anchor-btn"><i></i></span>
+              <span class="on">🍽</span><span>⌕</span>
+            </div>
+          </div>
+
+          <div class="pscreen pscreen-nav">
+            <div class="phone-body nav-tasks">
+              <h2 class="phone-title">Tasks</h2>
+              <div class="seg"><span class="on">Upcoming</span><span>Repeating</span><span>Someday</span></div>
+              <div class="task-row"><i class="dot-o"></i><div><b>Call the plumber</b><p class="meta">Today</p></div><i class="tag" style="background:#8A6A9A"></i></div>
+              <div class="task-row"><i class="dot-o"></i><div><b>Grocery pickup</b><p class="meta">Today · 3:30 PM</p></div><i class="tag" style="background:#2DBC9F"></i></div>
+              <div class="task-row"><i class="dot-o"></i><div><b>Fold laundry</b><p class="meta">Tomorrow</p></div><i class="tag" style="background:#C4786A"></i></div>
+              <div class="task-row"><i class="dot-o"></i><div><b>Water the plants</b><p class="meta">Wed · Weekly</p></div><i class="tag" style="background:#B0893E"></i></div>
+            </div>
+            <div class="phone-body nav-groceries">
+              <h2 class="phone-title">Groceries</h2>
+              <p class="phone-sub">8 items</p>
+              <div class="list-card">
+                <div class="row-item milk-row"><i class="dot-o"></i><div><b>Milk</b><span>Added just now</span></div></div>
+                <div class="row-item"><i class="dot-o"></i><div><b>Eggs</b></div></div>
+                <div class="row-item"><i class="dot-o"></i><div><b>Ground turkey</b><span>From Turkey Skillet</span></div></div>
+              </div>
+            </div>
+            <div class="where">
+              <h3>Where to?</h3>
+              <span class="edit">Edit bar</span>
+              <div class="where-grid">
+                <div>Today</div><div class="sel">Tasks</div><div>Calendar</div><div>Food</div>
+                <div>Money</div><div>Gym</div><div>Macros</div><div>Menu</div>
+              </div>
+              <p>Pin any two of these to your bar</p>
+            </div>
+            <div class="dock">
+              <span>⌂</span><span class="on">☰</span>
+              <span class="anchor-btn"><i></i></span>
+              <span>🍽</span><span>⌕</span>
+            </div>
+            <div class="anchor-solo"><div class="anchor-btn"><i></i></div></div>
+            <div class="fab">+</div>
+            <div class="hold-tip">“add milk”</div>
+          </div>
+
+          <div class="pscreen pscreen-lock">
+            <div class="lock-screen">
+              <div class="lock-time">7:00</div>
+              <div class="lock-date">Wednesday, December 30</div>
+              <div class="note">
+                <div class="app"><span>HARBOR</span><span>now</span></div>
+                <strong>Daily Brief</strong>
+                <p>Busy afternoon, but dinner's covered.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pscreen pscreen-plus">
+            <div class="phone-body">
+              <h2 class="phone-title">Harbor Plus</h2>
+              <div class="plus-hero">
+                <span class="plus-ribbon">PLUS</span>
+                <h3>One plan covers your whole crew.</h3>
+                <div class="plan-row">
+                  <div><b>$39.99/yr</b><span>14 days free</span></div>
+                  <div><b>$4.99/mo</b><span>7 days free</span></div>
+                </div>
+                <div class="plus-cta">Start free trial</div>
+              </div>
+              <div class="plus-list-mini">
+                <div><b>Backup and sync</b><span>Stays safe if you switch iPhones.</span></div>
+                <div><b>Share with your household</b><span>Up to 6 people see the same lists.</span></div>
+                <div><b>Gym, Macros, and more</b><span>Bonus features, plus extra card styles.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-home"></div>
+        </div>
+      </div>
+    </div>
+  </template>
+  <div id="phone-source" hidden></div>
+
   <script src="/assets/config.js"></script>
   <script src="/assets/testflight.js"></script>
   <script src="/assets/site.js"></script>
+  <script src="/assets/story.js"></script>
 </body>
 </html>
