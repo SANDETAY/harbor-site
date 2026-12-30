@@ -136,14 +136,19 @@ html.story-mobile-on .story-mobile { display: block; }
 }
 
 .story-mobile {
-  padding: 1.4rem 0 2.5rem;
+  padding: 1.15rem 0 2.5rem;
 }
 
 .mobile-beat {
   width: min(28rem, calc(100% - 2rem));
   margin: 0 auto 2.6rem;
+  padding-top: calc(var(--header-h) + 24px);
   text-align: center;
-  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.mobile-beat:first-child {
+  padding-top: 0.35rem;
 }
 
 .mobile-copy h1,
@@ -189,6 +194,15 @@ html.story-mobile-on .mobile-beat.is-in {
 }
 
 @media (max-width: 768px) {
+  body.home .site-header {
+    background: #edf5f2;
+    border-bottom-color: rgba(16, 33, 29, 0.14);
+  }
+
+  body.home .nav {
+    background: #edf5f2;
+  }
+
   .story-pin {
     top: 0;
     height: 100svh;
@@ -289,6 +303,15 @@ html.story-mobile-on .mobile-beat.is-in {
 }
 
 @media (max-width: 768px) and (prefers-color-scheme: dark) {
+  body.home .site-header {
+    background: #080c0b;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+
+  body.home .nav {
+    background: #080c0b;
+  }
+
   .story-copy {
     background: rgba(8, 12, 11, 0.82);
     border-top-color: rgba(255, 255, 255, 0.1);
