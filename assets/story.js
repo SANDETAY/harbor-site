@@ -3,6 +3,17 @@
   var fallback = document.getElementById("story-fallback");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function setLockDates(root) {
+    var nodes = (root || document).querySelectorAll(".lock-date");
+    if (!nodes.length) return;
+    var text = new Date().toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric"
+    });
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = text;
+  }
+
   function fitPhone(fit) {
     if (!fit) return;
     var stage = fit.closest(".story-stage");
@@ -50,6 +61,7 @@
     target.innerHTML = "";
     target.appendChild(node.firstElementChild);
     applyState(target.querySelector(".device"), state || { screen: "today" });
+    setLockDates(target);
     fitPhone(target);
   }
 
