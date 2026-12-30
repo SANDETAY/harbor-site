@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Harbor</title>
   <meta name="description" content="How Harbor handles information on your iPhone and, if you use Harbor Pro, in Harbor's cloud.">
-  <link rel="icon" type="image/svg+xml" href="../assets/harbor-mark.svg">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/site.css">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/assets/harbor-mark.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -17,13 +18,12 @@
         <span class="mark" aria-hidden="true"></span>
         <span class="wordmark">Harbor</span>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/#features">Features</a>
+        <a href="/updates/">Updates</a>
         <a href="/support/">Support</a>
-        <!-- Swap this href to the App Store URL at launch. Until then the beta CTA stays on /waitlist/. -->
-        <a class="btn btn-small" href="/waitlist/">Join the waitlist</a>
+        <a class="btn btn-small" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Get Harbor</a>
       </nav>
     </div>
   </header>
@@ -131,18 +131,21 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="mark" aria-hidden="true"></span>
-        Harbor: the calm home base for your household.
+        Harbor
       </div>
       <div class="footer-links">
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/support/">Support</a>
-        <!-- Swap this href to the App Store URL at launch. Until then the beta CTA stays on /waitlist/. -->
+        <a href="/updates/">Updates</a>
         <a href="/waitlist/">Join the waitlist</a>
       </div>
       <p>Contact: <a href="mailto:harboradmin@gmail.com">harboradmin@gmail.com</a></p>
-      <p>© 2027 [Harbor LLC Name — TBD]. Harbor is not affiliated with Apple. Apple, iPhone, App Store, and Family Sharing are trademarks of Apple Inc.</p>
+      <p>© 2027 [Harbor LLC name TBD]. Harbor is not affiliated with Apple. Apple, iPhone, App Store, TestFlight, and Family Sharing are trademarks of Apple Inc.</p>
     </div>
   </footer>
+  <script src="/assets/config.js"></script>
+  <script src="/assets/testflight.js"></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>
