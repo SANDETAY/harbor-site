@@ -341,14 +341,15 @@
 
 .weather-temp {
   font-family: "Fraunces", Georgia, serif;
-  font-size: 40px;
+  font-size: 34px;
   letter-spacing: -0.04em;
-  margin-top: 8px;
+  margin-top: 4px;
+  line-height: 1;
 }
 
 .rain-pill {
   display: inline-block;
-  margin-top: 8px;
+  margin-top: 6px;
   background: rgba(61, 126, 166, 0.12);
   color: #2e5e87;
   border-radius: 999px;

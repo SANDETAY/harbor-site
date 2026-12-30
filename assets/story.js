@@ -5,7 +5,29 @@
 
   function fitPhone(fit) {
     if (!fit) return;
+    var stage = fit.closest(".story-stage");
+    var mobile = stage && window.matchMedia("(max-width: 768px)").matches;
+    if (mobile) {
+      var copy = stage.querySelector(".story-copy");
+      var copyH = copy ? copy.offsetHeight : 120;
+      var availW = stage.clientWidth;
+      var scale = availW / 390;
+      var cardBottom = 844 * scale * 0.80;
+      var captionTop = stage.clientHeight - copyH;
+      if (cardBottom > captionTop - 6) {
+        scale = scale * ((captionTop - 6) / cardBottom);
+      }
+      fit.style.width = Math.round(390 * scale) + "px";
+      fit.style.height = Math.round(844 * scale) + "px";
+      fit.style.marginLeft = "auto";
+      fit.style.marginRight = "auto";
+      fit.style.setProperty("--phone-scale", String(scale));
+      return;
+    }
+    fit.style.width = "";
+    fit.style.height = "";
     var scale = fit.clientWidth / 390;
+    if (fit.clientHeight) scale = Math.min(scale, fit.clientHeight / 844);
     fit.style.setProperty("--phone-scale", String(scale));
   }
 
@@ -205,6 +227,7 @@
 
     applyState(device, state);
     showCopy(copyId);
+    if (window.matchMedia("(max-width: 768px)").matches) fitAllPhones();
   }
 
   function onScroll() {
@@ -228,6 +251,12 @@
     fitAllPhones();
     onScroll();
   });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", function () {
+      fitAllPhones();
+      onScroll();
+    });
+  }
   fitAllPhones();
   render();
 })();
