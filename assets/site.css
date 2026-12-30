@@ -1091,6 +1091,213 @@ button.btn:disabled {
   }
 }
 
+.privacy-hero {
+  padding: 5.5rem 0 3.2rem;
+  text-align: center;
+}
+
+.privacy-hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  margin: 0 0 1rem;
+}
+
+.privacy-hero p {
+  margin: 0 auto;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.promise-wrap { padding: 0.5rem 0 3.5rem; }
+
+.promise-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.promise-card {
+  padding: 1.6rem 1.3rem 1.5rem;
+  text-align: center;
+}
+
+.promise-icon {
+  display: inline-flex;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.promise-icon svg { width: 100%; height: 100%; }
+
+.promise-card h2 {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.promise-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.signin-band {
+  padding: 3.5rem 0 3.8rem;
+  background: var(--bg-2);
+  text-align: center;
+}
+
+.signin-band h2 {
+  margin-bottom: 0.6rem;
+}
+
+.signin-lede,
+.signin-store {
+  margin: 0 auto 1.6rem;
+  max-width: 34rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.signin-visual {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+
+.signin-visual div {
+  padding: 1.3rem 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.signin-visual strong {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.35rem;
+}
+
+.signin-visual span {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.signin-store { margin-bottom: 0; }
+
+.policy-jump {
+  display: none;
+}
+
+.policy-wrap { padding: 2.5rem 0 4rem; }
+
+.policy-acc {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.policy-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: 0.8rem;
+}
+
+.policy-intro,
+.policy-body p {
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+.policy-intro { margin: 0 0 1.5rem; color: var(--muted); }
+
+.policy-acc details {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 7.5rem;
+}
+
+.policy-acc details:last-of-type { border-bottom: 1px solid var(--line); }
+
+.policy-acc summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.15rem 1.8rem 1.15rem 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.policy-acc summary::-webkit-details-marker { display: none; }
+
+.policy-acc summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 1.15rem;
+  color: var(--accent);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 400;
+}
+
+.policy-acc details[open] summary::after { content: "–"; }
+
+.policy-body { padding: 0 0 1.3rem; }
+
+.policy-body p { margin: 0 0 0.95rem; }
+
+.policy-quiet {
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (min-width: 760px) {
+  .promise-grid { grid-template-columns: 1fr 1fr; }
+  .signin-visual { grid-template-columns: 1fr 1fr 1fr; }
+  .signin-visual div { border-top: 0; border-left: 1px solid var(--line); }
+  .signin-visual div:first-child { border-left: 0; }
+}
+
+@media (min-width: 980px) {
+  .promise-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .policy-jump {
+    display: block;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 8;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .policy-jump-row {
+    display: flex;
+    gap: 1.15rem;
+    overflow-x: auto;
+    padding: 0.7rem 0;
+  }
+
+  .policy-jump a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .policy-jump a:hover { color: var(--ink); }
+}
+
+@media print {
+  .policy-acc details > .policy-body { display: block; }
+  .policy-jump { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 

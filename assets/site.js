@@ -14,6 +14,23 @@
     });
   }
 
+  function openPolicyHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (target && target.tagName === "DETAILS") target.open = true;
+  }
+
+  openPolicyHash();
+  window.addEventListener("hashchange", openPolicyHash);
+  document.querySelectorAll(".policy-jump a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var id = (link.getAttribute("href") || "").replace(/^#/, "");
+      var target = document.getElementById(id);
+      if (target && target.tagName === "DETAILS") target.open = true;
+    });
+  });
+
   var search = document.getElementById("support-search");
   if (search) {
     var items = document.querySelectorAll("[data-support-item]");
