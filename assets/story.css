@@ -172,6 +172,8 @@ html:not(.story-on) .story-live { display: none; }
   .story-stage .phone-island,
   .story-stage .phone-home { display: none; }
 
+  .story-stage .lock-status { padding-top: 18px; }
+
   .story-stage .phone-body { top: 14px; }
 
   .story-copy {

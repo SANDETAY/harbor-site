@@ -657,36 +657,61 @@
 
 .bill-amt { margin-left: auto; font-weight: 700; }
 
+.device[data-screen="lock"] .phone-status { visibility: hidden; }
+
 .lock-screen {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(420px 280px at 50% 18%, rgba(255, 255, 255, 0.55), transparent 70%),
-    linear-gradient(#d7ebe4, #b7d4cb);
-  color: #10211d;
+  overflow: hidden;
+  color: #fff;
   text-align: center;
+  background:
+    radial-gradient(280px 220px at 18% 22%, rgba(255, 214, 170, 0.55), transparent 62%),
+    radial-gradient(320px 260px at 86% 18%, rgba(126, 176, 255, 0.55), transparent 64%),
+    radial-gradient(360px 280px at 70% 78%, rgba(92, 214, 196, 0.42), transparent 66%),
+    radial-gradient(300px 240px at 12% 82%, rgba(168, 132, 255, 0.38), transparent 64%),
+    linear-gradient(165deg, #1b3f78 0%, #3d6ea8 38%, #7aa0c4 68%, #d7c4b0 100%);
 }
 
-.lock-time {
-  margin-top: 92px;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 78px;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+.lock-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 28px 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: #fff;
 }
 
 .lock-date {
-  margin-top: 8px;
+  margin-top: 54px;
+  font-size: 18px;
   font-weight: 650;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+}
+
+.lock-time {
+  margin-top: 2px;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 86px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.16);
 }
 
 .note {
-  margin: 28px 16px 0;
+  display: flex;
+  gap: 10px;
+  margin: 28px 14px 0;
   text-align: left;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 22px;
-  padding: 12px 14px;
+  padding: 11px 12px;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 10px 24px rgba(12, 24, 40, 0.16);
   opacity: 0;
   transform: translateY(-16px);
 }
@@ -696,23 +721,46 @@
   transform: none;
 }
 
+.note-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  flex: none;
+  background: #1f8f7c;
+  position: relative;
+}
+
+.note-icon::after {
+  content: "";
+  position: absolute;
+  inset: 6px 8px;
+  background: #fff;
+  -webkit-mask: url("harbor-mark.svg") center / contain no-repeat;
+  mask: url("harbor-mark.svg") center / contain no-repeat;
+}
+
+.note-copy { min-width: 0; flex: 1; }
+
 .note .app {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  font-weight: 700;
-  color: var(--p-muted);
-  margin-bottom: 4px;
+  font-weight: 650;
+  color: #5c6b78;
+  margin-bottom: 2px;
 }
 
 .note strong {
   display: block;
   font-size: 15px;
+  color: #12202c;
 }
 
 .note p {
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   font-size: 14px;
+  line-height: 1.3;
+  color: #243442;
 }
 
 .hold-tip {

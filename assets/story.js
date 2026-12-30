@@ -12,7 +12,7 @@
       var copyH = copy ? copy.offsetHeight : 120;
       var availW = stage.clientWidth;
       var scale = availW / 390;
-      var cardBottom = 844 * scale * 0.80;
+      var cardBottom = 844 * scale * (document.querySelector("#story-live .device")?.dataset.screen === "lock" ? 0.62 : 0.80);
       var captionTop = stage.clientHeight - copyH;
       if (cardBottom > captionTop - 6) {
         scale = scale * ((captionTop - 6) / cardBottom);
