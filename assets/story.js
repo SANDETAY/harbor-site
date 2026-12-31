@@ -110,6 +110,138 @@
     return state;
   }
 
+  function showcaseState(beat) {
+    if (beat === "day") return { screen: "today", lit: "upnext", dimOthers: true, live: true };
+    if (beat === "yours") return { screen: "today", layout: "yours", live: true };
+    if (beat === "once") return { screen: "recipe", flow: "2", live: true };
+    if (beat === "plan") return { screen: "plan", live: true };
+    if (beat === "talk") return { screen: "nav", dock: "tucked", panel: "open", live: true };
+    if (beat === "milk") return { screen: "nav", dock: "tucked", nav: "groceries", talk: "hold", live: true };
+    if (beat === "morning") return { screen: "lock", note: "in", live: true };
+    if (beat === "start") return { screen: "plus", live: true };
+    return { screen: "today", live: true };
+  }
+
+  function fitShowcasePhone(fit) {
+    if (!fit) return;
+    var scale = fit.clientWidth / 390;
+    fit.style.setProperty("--phone-scale", String(scale));
+  }
+
+  function runMobileShowcase() {
+    var showcase = document.getElementById("story-showcase");
+    if (!showcase) return;
+    document.documentElement.classList.add("story-showcase-on");
+    showcase.hidden = false;
+    if (fallback) fallback.hidden = true;
+    live.hidden = true;
+
+    var slot = document.getElementById("showcase-phone");
+    clonePhone(slot, { screen: "today", live: true });
+    var device = slot.querySelector(".device");
+    if (device) device.classList.add("is-live");
+    fitShowcasePhone(slot);
+
+    var copies = showcase.querySelectorAll(".showcase-copy");
+    var triggers = showcase.querySelectorAll(".showcase-trigger");
+    var current = "hook";
+    var timers = [];
+
+    function clearTimers() {
+      for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+      timers = [];
+    }
+
+    function showCopy(id) {
+      for (var i = 0; i < copies.length; i++) {
+        var on = copies[i].getAttribute("data-copy") === id;
+        copies[i].classList.toggle("is-on", on);
+        copies[i].classList.toggle("is-leaving", !on);
+        copies[i].classList.add("is-animating");
+        copies[i].setAttribute("aria-hidden", on ? "false" : "true");
+      }
+      timers.push(setTimeout(function () {
+        for (var c = 0; c < copies.length; c++) copies[c].classList.remove("is-animating", "is-leaving");
+      }, 380));
+    }
+
+    function setBeat(id) {
+      if (!id || id === current) return;
+      current = id;
+      clearTimers();
+      if (device) device.classList.add("is-animating");
+      timers.push(setTimeout(function () {
+        if (device) device.classList.remove("is-animating");
+      }, 700));
+      showCopy(id);
+
+      if (id === "once") {
+        applyState(device, { screen: "recipe", flow: "0", live: true });
+        timers.push(setTimeout(function () {
+          applyState(device, { screen: "recipe", flow: "1", live: true });
+        }, 180));
+        timers.push(setTimeout(function () {
+          applyState(device, { screen: "recipe", flow: "2", live: true });
+        }, 520));
+        return;
+      }
+
+      if (id === "morning") {
+        applyState(device, { screen: "lock", note: "out", live: true });
+        timers.push(setTimeout(function () {
+          applyState(device, { screen: "lock", note: "in", live: true });
+        }, 280));
+        return;
+      }
+
+      if (id === "day") {
+        var lights = ["weather", "upnext", "food", "groceries", "money", "tasks"];
+        applyState(device, { screen: "today", lit: lights[0], dimOthers: true, live: true });
+        lights.forEach(function (card, index) {
+          if (!index) return;
+          timers.push(setTimeout(function () {
+            if (current !== "day") return;
+            applyState(device, { screen: "today", lit: card, dimOthers: true, live: true });
+          }, index * 280));
+        });
+        return;
+      }
+
+      applyState(device, showcaseState(id));
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var best = null;
+        for (var i = 0; i < entries.length; i++) {
+          if (!entries[i].isIntersecting) continue;
+          if (!best || entries[i].intersectionRatio >= best.intersectionRatio) best = entries[i];
+        }
+        if (best) setBeat(best.target.getAttribute("data-beat"));
+      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+      for (var t = 0; t < triggers.length; t++) io.observe(triggers[t]);
+    }
+
+    var lastW = window.innerWidth;
+    var lastH = window.innerHeight;
+    var resizeTimer = 0;
+    function onViewportChange() {
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      var heightOnly = w === lastW && Math.abs(h - lastH) < 120;
+      lastW = w;
+      lastH = h;
+      if (heightOnly) return;
+      fitShowcasePhone(slot);
+    }
+    function queueViewportChange() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(onViewportChange, 160);
+    }
+    window.addEventListener("resize", queueViewportChange);
+    window.addEventListener("orientationchange", queueViewportChange);
+  }
+
   function runMobileStory() {
     var mobileStory = document.getElementById("story-mobile");
     if (!mobileStory) return;
@@ -159,7 +291,8 @@
   }
 
   if (mobileQuery.matches) {
-    runMobileStory();
+    if (reduce || !("IntersectionObserver" in window)) runMobileStory();
+    else runMobileShowcase();
     mobileQuery.addEventListener("change", function () { location.reload(); });
     return;
   }
