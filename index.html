@@ -67,11 +67,11 @@
             </article>
             <article class="beat-copy" data-copy="yours" aria-hidden="true">
               <h2>Make it yours.</h2>
-              <p class="section-copy">Your first screen is made of cards, small panels you can swap to show what your home uses.</p>
+              <p class="section-copy">Add the cards you use. Skip the rest.</p>
             </article>
             <article class="beat-copy" data-copy="once" aria-hidden="true">
-              <h2>Add it once.</h2>
-              <p class="section-copy">Pick dinner once. The ingredients go straight to your grocery list.</p>
+              <h2>Dinner to groceries in one tap.</h2>
+              <p class="section-copy">Pick tonight's dinner. Everything you need lands on your grocery list.</p>
               <div class="hero-actions">
                 <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
               </div>
@@ -111,6 +111,7 @@
       <div class="story-track" aria-hidden="true">
         <div class="story-beat" data-beat="hook"></div>
         <div class="story-beat" data-beat="day"></div>
+        <div class="story-beat" data-beat="yours"></div>
         <div class="story-beat" data-beat="once"></div>
         <div class="story-beat" data-beat="plan"></div>
         <div class="story-beat" data-beat="talk"></div>
@@ -133,11 +134,11 @@
           </article>
           <article class="showcase-copy" data-copy="yours" aria-hidden="true">
             <h2>Make it yours.</h2>
-            <p class="section-copy">Your first screen is made of cards, small panels you can swap to show what your home uses.</p>
+            <p class="section-copy">Add the cards you use. Skip the rest.</p>
           </article>
           <article class="showcase-copy" data-copy="once" aria-hidden="true">
-            <h2>Add it once.</h2>
-            <p class="section-copy">Pick dinner once. The ingredients go straight to your grocery list.</p>
+            <h2>Dinner to groceries in one tap.</h2>
+            <p class="section-copy">Pick tonight's dinner. Everything you need lands on your grocery list.</p>
           </article>
           <article class="showcase-copy" data-copy="plan" aria-hidden="true">
             <h2>Dinner, sorted. Bills, remembered.</h2>
@@ -165,8 +166,12 @@
       <div class="showcase-track" aria-hidden="true">
         <div class="showcase-trigger" data-beat="hook"></div>
         <div class="showcase-trigger" data-beat="day"></div>
-        <div class="showcase-trigger" data-beat="yours"></div>
-        <div class="showcase-trigger" data-beat="once"></div>
+        <div class="showcase-trigger" data-beat="yours" data-copy="yours"></div>
+        <div class="showcase-trigger" data-beat="yours-add" data-copy="yours"></div>
+        <div class="showcase-trigger" data-beat="yours-land" data-copy="yours"></div>
+        <div class="showcase-trigger" data-beat="once" data-copy="once"></div>
+        <div class="showcase-trigger" data-beat="once-add" data-copy="once"></div>
+        <div class="showcase-trigger" data-beat="once-list" data-copy="once"></div>
         <div class="showcase-trigger" data-beat="plan"></div>
         <div class="showcase-trigger" data-beat="talk"></div>
         <div class="showcase-trigger" data-beat="milk"></div>
@@ -199,7 +204,14 @@
       <article class="mobile-beat" data-mobile-beat="yours">
         <div class="mobile-copy">
           <h2>Make it yours.</h2>
-          <p class="section-copy">Your first screen is made of cards, small panels you can swap to show what your home uses.</p>
+          <p class="section-copy">Add the cards you use. Skip the rest.</p>
+        </div>
+        <div class="phone-fit" data-phone-slot="yours-lib" aria-hidden="true"></div>
+      </article>
+      <article class="mobile-beat" data-mobile-beat="yours-done">
+        <div class="mobile-copy">
+          <h2>Make it yours.</h2>
+          <p class="section-copy">Add the cards you use. Skip the rest.</p>
         </div>
         <div class="phone-fit" data-phone-slot="yours" aria-hidden="true"></div>
         <div class="hero-actions mobile-cta">
@@ -208,8 +220,8 @@
       </article>
       <article class="mobile-beat" data-mobile-beat="once">
         <div class="mobile-copy">
-          <h2>Add it once.</h2>
-          <p class="section-copy">Pick dinner once. The ingredients go straight to your grocery list.</p>
+          <h2>Dinner to groceries in one tap.</h2>
+          <p class="section-copy">Pick tonight's dinner. Everything you need lands on your grocery list.</p>
         </div>
         <div class="phone-fit" data-phone-slot="once" aria-hidden="true"></div>
       </article>
@@ -275,17 +287,24 @@
         </div>
       </article>
       <article class="fallback-beat">
+        <div class="phone-fit" data-phone-slot="yours-lib" aria-hidden="true"></div>
+        <div>
+          <h2>Make it yours.</h2>
+          <p class="section-copy">Add the cards you use. Skip the rest.</p>
+        </div>
+      </article>
+      <article class="fallback-beat">
         <div class="phone-fit" data-phone-slot="yours" aria-hidden="true"></div>
         <div>
           <h2>Make it yours.</h2>
-          <p class="section-copy">Your first screen is made of cards, small panels you can swap to show what your home uses.</p>
+          <p class="section-copy">Add the cards you use. Skip the rest.</p>
         </div>
       </article>
       <article class="fallback-beat">
         <div class="phone-fit" data-phone-slot="once" aria-hidden="true"></div>
         <div>
-          <h2>Add it once.</h2>
-          <p class="section-copy">Pick dinner once. The ingredients go straight to your grocery list.</p>
+          <h2>Dinner to groceries in one tap.</h2>
+          <p class="section-copy">Pick tonight's dinner. Everything you need lands on your grocery list.</p>
           <div class="hero-actions">
             <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
           </div>
@@ -464,11 +483,84 @@
                   <span class="rain-pill">Rain after 4</span>
                 </article>
               </div>
+              <div class="brief-slot">
+                <article class="brief-card">
+                  <h3>Daily Brief</h3>
+                  <p>A busy afternoon, with rain after 4.</p>
+                  <span>3 tasks · 3 events</span>
+                </article>
+              </div>
+            </div>
+            <div class="tile-sheet">
+              <div class="sheet-grab"></div>
+              <div class="sheet-bar">
+                <span>Cancel</span>
+                <strong>Tile Library</strong>
+                <span class="sheet-add">Add</span>
+              </div>
+              <div class="sheet-search">Search tiles</div>
+              <div class="lib-sec">
+                <div class="lib-head"><b>Daily Brief</b><span>3 styles</span></div>
+                <div class="lib-preview">
+                  <small>Daily Brief</small>
+                  <p>A busy afternoon, with rain after 4.</p>
+                  <em>3 tasks · 3 events</em>
+                </div>
+                <div class="lib-dots"><i class="on"></i><i></i><i></i></div>
+                <div class="lib-style">Summary · Free</div>
+                <div class="lib-add">+ Add<span class="tap-ripple"></span></div>
+              </div>
             </div>
             <div class="dock">
               <span class="on">⌂</span><span>☰</span>
               <span class="anchor-btn"><i></i></span>
               <span>🍽</span><span>⌕</span>
+            </div>
+          </div>
+
+          <div class="pscreen pscreen-meals">
+            <div class="phone-body">
+              <h2 class="phone-title">Meals</h2>
+              <p class="phone-sub">Food · Meals</p>
+              <div class="recipe-hero meals-hero">
+                <img src="/images/skillet.jpg" alt="">
+                <div class="cap"><small>TONIGHT</small><strong>Turkey Skillet</strong></div>
+              </div>
+              <div class="meal-add">Add 7 ingredients to groceries<span class="tap-ripple"></span></div>
+              <p class="meal-note">Added 7 items to the grocery list.</p>
+            </div>
+            <div class="dock">
+              <span>⌂</span><span>☰</span>
+              <span class="anchor-btn"><i></i></span>
+              <span class="on">🍽</span><span>⌕</span>
+            </div>
+          </div>
+
+          <div class="pscreen pscreen-groc">
+            <div class="phone-body">
+              <h2 class="phone-title">Groceries</h2>
+              <p class="phone-sub">7 items from tonight</p>
+              <p class="aisle">Meat</p>
+              <div class="list-card">
+                <div class="row-item g-check"><i class="dot-o"></i><div><b>Ground turkey</b><span>From Turkey Skillet</span></div></div>
+              </div>
+              <p class="aisle">Produce</p>
+              <div class="list-card">
+                <div class="row-item g-check"><i class="dot-o"></i><div><b>Bell peppers</b><span>From Turkey Skillet</span></div></div>
+                <div class="row-item g-check"><i class="dot-o"></i><div><b>Onion</b><span>From Turkey Skillet</span></div></div>
+                <div class="row-item g-check"><i class="dot-o"></i><div><b>Zucchini</b><span>From Turkey Skillet</span></div></div>
+                <div class="row-item g-check"><i class="dot-o"></i><div><b>Garlic</b><span>From Turkey Skillet</span></div></div>
+                <div class="row-item g-check"><i class="dot-o"></i><div><b>Basil</b><span>From Turkey Skillet</span></div></div>
+              </div>
+              <p class="aisle">Dairy</p>
+              <div class="list-card">
+                <div class="row-item g-check"><i class="dot-o"></i><div><b>Parmesan</b><span>From Turkey Skillet</span></div></div>
+              </div>
+            </div>
+            <div class="dock">
+              <span>⌂</span><span>☰</span>
+              <span class="anchor-btn"><i></i></span>
+              <span class="on">🍽</span><span>⌕</span>
             </div>
           </div>
 
