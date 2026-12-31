@@ -5,6 +5,6 @@
  * https://testflight.apple.com/join/XXXXXXXX
  *
  * The current value is the existing public TestFlight join link used on
- * /get/, /join/, and /waitlist/.
+ * /get/ and /join/.
  */
 window.HARBOR_PUBLIC_TESTFLIGHT_LINK = "https://testflight.apple.com/join/17NqZMvN";
