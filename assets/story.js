@@ -95,6 +95,75 @@
 
   if (!live) return;
 
+  var mobileQuery = window.matchMedia("(max-width: 768px)");
+
+  function beatState(beat, settled) {
+    var state = { screen: "today" };
+    if (beat === "day") state = settled ? { screen: "today", lit: "tasks", dimOthers: true } : { screen: "today" };
+    if (beat === "yours") state = { screen: "today", layout: settled ? "yours" : "default" };
+    if (beat === "once") state = { screen: "recipe", flow: settled ? "2" : "0" };
+    if (beat === "plan") state = { screen: "plan" };
+    if (beat === "talk") state = settled ? { screen: "nav", dock: "tucked", panel: "open" } : { screen: "nav", dock: "open" };
+    if (beat === "milk") state = settled ? { screen: "nav", dock: "tucked", nav: "groceries", talk: "hold" } : { screen: "nav", dock: "tucked", nav: "groceries" };
+    if (beat === "morning") state = { screen: "lock", note: settled ? "in" : "out" };
+    if (beat === "start") state = { screen: "plus" };
+    return state;
+  }
+
+  function runMobileStory() {
+    var mobileStory = document.getElementById("story-mobile");
+    if (!mobileStory) return;
+    document.documentElement.classList.add("story-mobile-on");
+    mobileStory.hidden = false;
+    if (fallback) fallback.hidden = true;
+    live.hidden = true;
+
+    var sections = mobileStory.querySelectorAll(".mobile-beat");
+    for (var i = 0; i < sections.length; i++) {
+      var slot = sections[i].querySelector("[data-phone-slot]");
+      var beat = slot.getAttribute("data-phone-slot");
+      clonePhone(slot, beatState(beat, reduce));
+      var deviceNode = slot.querySelector(".device");
+      if (deviceNode && !reduce) deviceNode.classList.add("is-live");
+    }
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      for (var r = 0; r < sections.length; r++) sections[r].classList.add("is-in");
+      return;
+    }
+
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        reveal.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+
+    var settle = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var slot = entry.target.querySelector("[data-phone-slot]");
+        var beat = slot.getAttribute("data-phone-slot");
+        applyState(slot.querySelector(".device"), beatState(beat, true));
+        settle.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    for (var s = 0; s < sections.length; s++) {
+      reveal.observe(sections[s]);
+      settle.observe(sections[s]);
+    }
+
+    window.addEventListener("resize", fitAllPhones);
+  }
+
+  if (mobileQuery.matches) {
+    runMobileStory();
+    mobileQuery.addEventListener("change", function () { location.reload(); });
+    return;
+  }
+
   if (reduce) {
     document.documentElement.classList.add("story-static");
     if (fallback) {

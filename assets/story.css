@@ -2,6 +2,10 @@
 
 html.story-on .story-fallback { display: none; }
 html:not(.story-on) .story-live { display: none; }
+.story-mobile { display: none; }
+html.story-mobile-on .story-live,
+html.story-mobile-on .story-fallback { display: none; }
+html.story-mobile-on .story-mobile { display: block; }
 
 .story-live {
   position: relative;
@@ -131,7 +135,74 @@ html:not(.story-on) .story-live { display: none; }
   padding: 4rem 0 1rem;
 }
 
+.story-mobile {
+  padding: 16px 0 2.5rem;
+}
+
+.mobile-beat {
+  width: min(28rem, calc(100% - 2rem));
+  margin: 0 auto 2.6rem;
+  padding-top: calc(var(--header-h) + 12px);
+  text-align: center;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+.mobile-beat:first-child {
+  padding-top: 0;
+}
+
+.mobile-copy h1,
+.mobile-copy h2 {
+  font-size: clamp(1.7rem, 7vw, 2.15rem);
+  margin: 0 0 0.45rem;
+}
+
+.mobile-copy .section-copy {
+  margin: 0 auto 1.1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.story-mobile .phone-fit {
+  width: min(88vw, 400px);
+  aspect-ratio: 390 / 844;
+  margin: 0 auto;
+}
+
+.story-mobile .device {
+  border-radius: 44px;
+  padding: 8px;
+  box-shadow: 0 14px 28px rgba(16, 33, 29, 0.16);
+}
+
+.story-mobile .device-screen { border-radius: 36px; }
+
+.mobile-cta {
+  justify-content: center;
+  margin: 1.15rem 0 0;
+}
+
+html.story-mobile-on .mobile-beat {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html.story-mobile-on .mobile-beat.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
 @media (max-width: 768px) {
+  body.home .site-header {
+    background: #edf5f2;
+    border-bottom-color: rgba(16, 33, 29, 0.14);
+  }
+
+  body.home .nav {
+    background: #edf5f2;
+  }
+
   .story-pin {
     top: 0;
     height: 100svh;
@@ -232,6 +303,15 @@ html:not(.story-on) .story-live { display: none; }
 }
 
 @media (max-width: 768px) and (prefers-color-scheme: dark) {
+  body.home .site-header {
+    background: #080c0b;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+
+  body.home .nav {
+    background: #080c0b;
+  }
+
   .story-copy {
     background: rgba(8, 12, 11, 0.82);
     border-top-color: rgba(255, 255, 255, 0.1);
@@ -248,7 +328,10 @@ html:not(.story-on) .story-live { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .beat-copy,
   .device.is-live .pcard,
-  .device.is-live .pscreen {
+  .device.is-live .pscreen,
+  html.story-mobile-on .mobile-beat {
     transition: none;
+    opacity: 1;
+    transform: none;
   }
 }
