@@ -103,6 +103,7 @@ html.story-showcase-on .story-showcase { display: block; }
   height: 150svh;
 }
 
+.story-beat[data-beat="yours"],
 .story-beat[data-beat="once"],
 .story-beat[data-beat="start"] {
   height: 120svh;

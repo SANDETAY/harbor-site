@@ -90,6 +90,8 @@
 }
 
 .device[data-screen="today"] .pscreen-today,
+.device[data-screen="meals"] .pscreen-meals,
+.device[data-screen="groc"] .pscreen-groc,
 .device[data-screen="recipe"] .pscreen-recipe,
 .device[data-screen="plan"] .pscreen-plan,
 .device[data-screen="nav"] .pscreen-nav,
@@ -403,6 +405,219 @@
 .device.is-live .ing,
 .device.is-live .note,
 .device.is-live .hold-tip,
+.device.is-live .phone-body {
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+.device[data-brief="slot"] .card-grid,
+.device[data-brief="in"] .card-grid { height: 372px; }
+.device[data-brief="slot"] .pcard,
+.device[data-brief="in"] .pcard { height: 116px; }
+.device[data-brief="slot"] .pcard[data-card="calendar"],
+.device[data-brief="slot"] .pcard[data-card="groceries"],
+.device[data-brief="in"] .pcard[data-card="calendar"],
+.device[data-brief="in"] .pcard[data-card="groceries"] { top: 124px; }
+.device[data-brief="slot"] .pcard[data-card="money"],
+.device[data-brief="slot"] .pcard[data-card="weather"],
+.device[data-brief="in"] .pcard[data-card="money"],
+.device[data-brief="in"] .pcard[data-card="weather"] { top: 248px; }
+
+.brief-slot {
+  display: none;
+  height: 78px;
+  margin-top: 8px;
+  border-radius: 20px;
+  border: 1.5px dashed rgba(28, 112, 102, 0.28);
+  background: rgba(255, 255, 255, 0.28);
+}
+.device[data-brief="slot"] .brief-slot,
+.device[data-brief="in"] .brief-slot { display: block; }
+.brief-card {
+  height: 100%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  transform: translateY(-22px);
+}
+.device[data-brief="in"] .brief-card { opacity: 1; transform: none; }
+.brief-card h3 { margin: 0; font-size: 12px; color: #1C7066; }
+.brief-card p { margin: 4px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 16px; line-height: 1.15; }
+.brief-card span { display: block; margin-top: 4px; font-size: 11px; color: #4A625C; }
+
+.tile-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 8;
+  padding: 58px 16px 18px;
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(#F4FAF7, #E3EFEA 60%, #D5E8E1);
+  transform: translateY(108%);
+  color: #122825;
+}
+.device[data-library="open"] .tile-sheet { transform: none; }
+.sheet-grab {
+  width: 42px;
+  height: 5px;
+  margin: 0 auto 10px;
+  border-radius: 3px;
+  background: rgba(18, 40, 37, 0.28);
+}
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.sheet-bar span { color: #2F9B8C; }
+.sheet-add {
+  color: #fff !important;
+  background: linear-gradient(150deg, #34C4A8, #1C7066);
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.sheet-search {
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(18, 40, 37, 0.06);
+  color: #4A625C;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.lib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.lib-head b { font-family: "Fraunces", Georgia, serif; font-size: 26px; font-weight: 560; }
+.lib-head span { color: #4A625C; font-size: 13px; font-weight: 650; }
+.lib-preview {
+  height: 148px;
+  border-radius: 22px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 18px rgba(18, 48, 44, 0.08);
+}
+.lib-preview small { color: #1C7066; font-weight: 700; font-size: 12px; }
+.lib-preview p { margin: 10px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 22px; line-height: 1.15; }
+.lib-preview em { display: block; margin-top: 10px; font-style: normal; color: #4A625C; font-size: 12px; }
+.lib-dots { display: flex; justify-content: center; gap: 6px; margin: 8px 0 4px; }
+.lib-dots i { width: 6px; height: 6px; border-radius: 50%; background: #4A625C; opacity: 0.35; }
+.lib-dots i.on { opacity: 1; background: #2F9B8C; }
+.lib-style { text-align: center; color: #4A625C; font-size: 12px; font-weight: 650; }
+.lib-add {
+  position: relative;
+  margin: 12px auto 0;
+  width: 108px;
+  height: 34px;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  background: #1C7066;
+  overflow: hidden;
+}
+.tap-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+.device[data-tap="add"] .lib-add .tap-ripple,
+.device[data-tap="meal"] .meal-add .tap-ripple {
+  opacity: 1;
+  transform: scale(2.4);
+}
+
+.meal-add {
+  position: relative;
+  margin-top: 12px;
+  height: 48px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  background: linear-gradient(150deg, #34C4A8, #1C7066);
+  overflow: hidden;
+}
+.meal-note {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #1C7066;
+  font-weight: 650;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(6px);
+}
+.device[data-meal="added"] .meal-note { opacity: 1; transform: none; }
+.aisle {
+  margin: 8px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4A625C;
+}
+.g-check i {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.device[data-groc="in"] .g-check i {
+  opacity: 1;
+  transform: none;
+  background: #1C7066;
+  border-color: #1C7066;
+}
+.g-check i {
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+.g-check i::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.device.is-live .tile-sheet,
+.device.is-live .brief-card,
+.device.is-live .brief-slot,
+.device.is-live .tap-ripple,
+.device.is-live .meal-note,
+.device.is-live .g-check i,
+.device.is-live .pcard {
+  transition: transform 0.45s ease, opacity 0.45s ease, top 0.45s ease, height 0.45s ease;
+}
+
 .device.is-live .phone-body {
   transition: transform 0.45s ease, opacity 0.45s ease;
 }
@@ -927,7 +1142,13 @@
   .device.is-live .ing,
   .device.is-live .note,
   .device.is-live .hold-tip,
-  .device.is-live .phone-body {
+  .device.is-live .phone-body,
+  .device.is-live .tile-sheet,
+  .device.is-live .brief-card,
+  .device.is-live .tap-ripple,
+  .device.is-live .meal-note,
+  .device.is-live .g-check i,
+  .device.is-live .pcard {
     transition: none;
   }
 }

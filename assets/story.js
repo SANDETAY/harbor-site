@@ -75,6 +75,11 @@
     device.setAttribute("data-note", state.note || "out");
     device.setAttribute("data-talk", state.talk || "off");
     device.setAttribute("data-nav", state.nav || "tasks");
+    device.setAttribute("data-library", state.library || "closed");
+    device.setAttribute("data-tap", state.tap || "off");
+    device.setAttribute("data-brief", state.brief || "off");
+    device.setAttribute("data-meal", state.meal || "idle");
+    device.setAttribute("data-groc", state.groc || "off");
     device.classList.toggle("is-live", !!state.live);
 
     var body = device.querySelector(".phone-body");
@@ -100,8 +105,9 @@
   function beatState(beat, settled) {
     var state = { screen: "today" };
     if (beat === "day") state = settled ? { screen: "today", lit: "tasks", dimOthers: true } : { screen: "today" };
-    if (beat === "yours") state = { screen: "today", layout: settled ? "yours" : "default" };
-    if (beat === "once") state = { screen: "recipe", flow: settled ? "2" : "0" };
+    if (beat === "yours-lib") state = { screen: "today", library: "open", brief: "slot" };
+    if (beat === "yours") state = { screen: "today", brief: "in" };
+    if (beat === "once") state = { screen: "groc", groc: "in" };
     if (beat === "plan") state = { screen: "plan" };
     if (beat === "talk") state = settled ? { screen: "nav", dock: "tucked", panel: "open" } : { screen: "nav", dock: "open" };
     if (beat === "milk") state = settled ? { screen: "nav", dock: "tucked", nav: "groceries", talk: "hold" } : { screen: "nav", dock: "tucked", nav: "groceries" };
@@ -112,8 +118,12 @@
 
   function showcaseState(beat) {
     if (beat === "day") return { screen: "today", lit: "upnext", dimOthers: true, live: true };
-    if (beat === "yours") return { screen: "today", layout: "yours", live: true };
-    if (beat === "once") return { screen: "recipe", flow: "2", live: true };
+    if (beat === "yours") return { screen: "today", library: "open", brief: "slot", live: true };
+    if (beat === "yours-add") return { screen: "today", library: "open", brief: "slot", tap: "add", live: true };
+    if (beat === "yours-land") return { screen: "today", library: "closed", brief: "in", live: true };
+    if (beat === "once") return { screen: "meals", meal: "idle", live: true };
+    if (beat === "once-add") return { screen: "meals", meal: "added", tap: "meal", live: true };
+    if (beat === "once-list") return { screen: "groc", groc: "in", live: true };
     if (beat === "plan") return { screen: "plan", live: true };
     if (beat === "talk") return { screen: "nav", dock: "tucked", panel: "open", live: true };
     if (beat === "milk") return { screen: "nav", dock: "tucked", nav: "groceries", talk: "hold", live: true };
@@ -165,7 +175,7 @@
       }, 380));
     }
 
-    function setBeat(id) {
+    function setBeat(id, copyId) {
       if (!id || id === current) return;
       current = id;
       clearTimers();
@@ -173,18 +183,7 @@
       timers.push(setTimeout(function () {
         if (device) device.classList.remove("is-animating");
       }, 700));
-      showCopy(id);
-
-      if (id === "once") {
-        applyState(device, { screen: "recipe", flow: "0", live: true });
-        timers.push(setTimeout(function () {
-          applyState(device, { screen: "recipe", flow: "1", live: true });
-        }, 180));
-        timers.push(setTimeout(function () {
-          applyState(device, { screen: "recipe", flow: "2", live: true });
-        }, 520));
-        return;
-      }
+      showCopy(copyId || id);
 
       if (id === "morning") {
         applyState(device, { screen: "lock", note: "out", live: true });
@@ -217,7 +216,7 @@
           if (!entries[i].isIntersecting) continue;
           if (!best || entries[i].intersectionRatio >= best.intersectionRatio) best = entries[i];
         }
-        if (best) setBeat(best.target.getAttribute("data-beat"));
+        if (best) setBeat(best.target.getAttribute("data-beat"), best.target.getAttribute("data-copy"));
       }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
       for (var t = 0; t < triggers.length; t++) io.observe(triggers[t]);
     }
@@ -306,8 +305,9 @@
         var beat = slots[s].getAttribute("data-phone-slot");
         var state = { screen: "today" };
         if (beat === "day") state = { screen: "today", lit: "weather", dimOthers: true };
-        if (beat === "yours") state = { screen: "today", layout: "yours" };
-        if (beat === "once") state = { screen: "recipe", flow: "2" };
+        if (beat === "yours-lib") state = { screen: "today", library: "open", brief: "slot" };
+        if (beat === "yours") state = { screen: "today", brief: "in" };
+        if (beat === "once") state = { screen: "groc", groc: "in" };
         if (beat === "plan") state = { screen: "plan" };
         if (beat === "talk") state = { screen: "nav", dock: "tucked", panel: "open" };
         if (beat === "milk") state = { screen: "nav", dock: "tucked", nav: "groceries", talk: "hold" };
@@ -333,7 +333,7 @@
   var pin = live.querySelector(".story-pin");
   if (device) device.classList.add("is-live");
 
-  var order = ["hook", "day", "once", "plan", "talk", "morning", "start"];
+  var order = ["hook", "day", "yours", "once", "plan", "talk", "morning", "start"];
   var ticking = false;
   var active = false;
 
@@ -401,15 +401,39 @@
         state.dimOthers = true;
         state.zoom = p.local > 0.08;
         copyId = "day";
+      }
+    }
+
+    if (p.id === "yours") {
+      state.screen = "today";
+      copyId = "yours";
+      if (p.local < 0.18) {
+        state.brief = "off";
+      } else if (p.local < 0.42) {
+        state.library = "open";
+        state.brief = "slot";
+      } else if (p.local < 0.62) {
+        state.library = "open";
+        state.brief = "slot";
+        state.tap = "add";
       } else {
-        state.layout = "yours";
-        copyId = "yours";
+        state.library = "closed";
+        state.brief = "in";
       }
     }
 
     if (p.id === "once") {
-      state.screen = "recipe";
-      state.flow = p.local < 0.28 ? "0" : p.local < 0.62 ? "1" : "2";
+      copyId = "once";
+      if (p.local < 0.28) {
+        state.screen = "meals";
+      } else if (p.local < 0.58) {
+        state.screen = "meals";
+        state.tap = "meal";
+        state.meal = "added";
+      } else {
+        state.screen = "groc";
+        state.groc = "in";
+      }
     }
 
     if (p.id === "plan") state.screen = "plan";
