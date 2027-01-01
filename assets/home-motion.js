@@ -16,7 +16,7 @@
   var lines = statements ? Array.prototype.slice.call(statements.querySelectorAll(".statement")) : [];
   var shots = statements ? Array.prototype.slice.call(statements.querySelectorAll(".statement-shot")) : [];
   var beats = Array.prototype.slice.call(document.querySelectorAll(
-    ".highlights h2, .highlights li, .look-head, .look-stage, .pricing-grid > *, .home .faq .wrap > *, .closing .wrap > *"
+    ".look-head, .look-stage, .pricing-grid > *, .home .faq .wrap > *, .closing .wrap > *"
   ));
   var header = document.querySelector(".site-header");
   var ticking = false;
@@ -31,6 +31,11 @@
   function smooth(t) {
     t = clamp(t, 0, 1);
     return t * t * (3 - 2 * t);
+  }
+
+  function smoother(t) {
+    t = clamp(t, 0, 1);
+    return t * t * t * (t * (t * 6 - 15) + 10);
   }
 
   function headerH() {
@@ -78,18 +83,15 @@
   function paintHero(progress) {
     if (!copy || !phone || !hero) return;
     var mobile = window.innerWidth < 860;
-    var copyOut = smooth(progress / (mobile ? 0.2 : 0.22));
-    copy.style.opacity = String(1 - copyOut);
-    copy.style.transform = "translate3d(0," + (-42 * copyOut).toFixed(2) + "px,0)";
+    var copyOut = smoother(progress / (mobile ? 0.4 : 0.42));
+    copy.style.opacity = String((1 - copyOut).toFixed(4));
+    copy.style.transform = "translate3d(0," + (-28 * copyOut).toFixed(2) + "px,0)";
     copy.style.pointerEvents = copyOut > 0.92 ? "none" : "auto";
     copy.style.visibility = copyOut > 0.98 ? "hidden" : "visible";
 
-    var settle = smooth((progress - (mobile ? 0.08 : 0.04)) / 0.3);
-    var handoff = smooth((progress - 0.7) / 0.16);
+    var settle = smoother(progress / (mobile ? 0.5 : 0.52));
     var fitScale = phoneH > 0 ? Math.min(mobile ? 1.16 : 1.12, (hero.offsetHeight - 36) / phoneH) : 1;
-    var scale = mobile
-      ? 1 + (fitScale - 1) * settle - handoff * 0.04
-      : 1 + (fitScale - 1) * settle - handoff * 0.05;
+    var scale = 1 + (fitScale - 1) * settle;
     var layoutCenterY = phoneLayoutTop + phoneH / 2;
     var rise = mobile
       ? (hero.offsetHeight / 2 - layoutCenterY) * settle * 0.86
@@ -100,14 +102,15 @@
       : (hero.offsetWidth / 2 - layoutCenterX) * settle * 0.78;
     var cover = 0;
     if (highlights) {
-      var coverStart = headerH() + hero.offsetHeight * 0.58;
-      var coverEnd = headerH() + 18;
-      cover = smooth((coverStart - highlights.getBoundingClientRect().top) / Math.max(1, coverStart - coverEnd));
+      var coverStart = window.innerHeight - 8;
+      var coverEnd = headerH() + 12;
+      cover = smoother((coverStart - highlights.getBoundingClientRect().top) / Math.max(1, coverStart - coverEnd));
+      highlights.style.opacity = String(cover.toFixed(4));
     }
-    scale = scale * (1 - cover * 0.08);
-    rise -= cover * (mobile ? 28 : 18);
+    scale = scale * (1 - cover * 0.06);
+    rise -= cover * (mobile ? 18 : 12);
     phone.style.transform = "translate3d(" + drift.toFixed(2) + "px," + rise.toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
-    phone.style.opacity = String((1 - cover * 0.62).toFixed(4));
+    phone.style.opacity = String((1 - cover).toFixed(4));
   }
 
   function paintBeats() {
