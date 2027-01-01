@@ -20,6 +20,7 @@
   var dragStartScroll = 0;
   var dragIndex = 0;
   var moved = false;
+  var depthTick = false;
 
   slides.forEach(function (slide, i) {
     var dot = document.createElement("button");
@@ -63,7 +64,6 @@
       caption.classList.remove("is-swap");
       void caption.offsetWidth;
       caption.classList.add("is-swap");
-      slide.classList.add("is-settling");
     }
   }
 
@@ -87,6 +87,7 @@
     }
     pending = -1;
     if (i !== index) paint(i, true);
+    paintDepth();
   }
 
   function scheduleSettle() {
@@ -94,7 +95,40 @@
     settleTimer = window.setTimeout(onSettled, 90);
   }
 
-  track.addEventListener("scroll", scheduleSettle, { passive: true });
+  function paintDepth() {
+    if (reduce) return;
+    var mid = track.scrollLeft + track.clientWidth / 2;
+    var nearestDist = 1;
+    slides.forEach(function (slide) {
+      var center = slideOffset(slide) + slide.offsetWidth / 2;
+      var raw = Math.abs(center - mid) / Math.max(1, slide.offsetWidth);
+      var dist = Math.min(1, raw);
+      if (raw < nearestDist) nearestDist = raw;
+      var img = slide.querySelector("img");
+      if (!img) return;
+      img.style.transform = "translate3d(0,0,0) scale(" + (1 - dist * 0.12).toFixed(4) + ")";
+      img.style.opacity = String((1 - dist * 0.34).toFixed(4));
+    });
+    if (caption) {
+      var fade = Math.max(0.18, 1 - nearestDist * 1.05);
+      caption.style.opacity = String(fade.toFixed(4));
+      caption.style.transform = "translate3d(0," + (nearestDist * 10).toFixed(2) + "px,0)";
+    }
+  }
+
+  function queueDepth() {
+    if (depthTick) return;
+    depthTick = true;
+    window.requestAnimationFrame(function () {
+      depthTick = false;
+      paintDepth();
+    });
+  }
+
+  track.addEventListener("scroll", function () {
+    scheduleSettle();
+    queueDepth();
+  }, { passive: true });
   if ("onscrollend" in window) {
     track.addEventListener("scrollend", onSettled);
   }
@@ -165,5 +199,18 @@
     }
   });
 
+  function center(i, instant) {
+    var slide = slides[i];
+    var left = slideOffset(slide) - (track.clientWidth - slide.offsetWidth) / 2;
+    track.style.scrollBehavior = instant ? "auto" : "smooth";
+    track.scrollTo({ left: left, behavior: instant ? "auto" : "smooth" });
+  }
+
   paint(0, false);
+  center(0, true);
+  paintDepth();
+  window.addEventListener("resize", function () {
+    center(index, true);
+    paintDepth();
+  });
 })();
