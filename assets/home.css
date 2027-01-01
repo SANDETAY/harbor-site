@@ -4,7 +4,9 @@ body.home {
 }
 
 body.home .site-header {
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 @media (max-width: 759px) {
@@ -558,6 +560,11 @@ body.motion-on .closing {
   z-index: 2;
 }
 
+body.motion-on .highlights {
+  margin-top: 78vh;
+  min-height: calc(100svh - var(--header-h));
+}
+
 body.motion-on .hero {
   position: sticky;
   top: var(--header-h);
@@ -606,6 +613,8 @@ body.motion-on .statements-stage {
 
 body.motion-on .look-pin {
   position: relative;
+  z-index: 2;
+  background: var(--bg-2);
 }
 
 body.motion-on .look {
@@ -614,10 +623,14 @@ body.motion-on .look {
   height: calc(100svh - var(--header-h));
   min-height: 0;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 
 body.motion-on .statements {
   padding: 0;
+  margin-top: -100svh;
+  background: var(--bg);
+  z-index: 3;
 }
 
 body.motion-on .statements-pin {
@@ -642,7 +655,7 @@ body.motion-on .statements-stage {
 body.motion-on .statement-copy {
   position: relative;
   width: 100%;
-  min-height: 6.6rem;
+  min-height: 8.6rem;
 }
 
 body.motion-on .statement {
@@ -659,8 +672,8 @@ body.motion-on .statement-phone {
   display: block;
   position: relative;
   margin: 0;
-  height: min(28.5rem, 46svh);
-  width: min(80vw, 19.5rem);
+  height: min(32rem, 52svh);
+  width: min(84vw, 20.5rem);
 }
 
 body.motion-on .statement-shot {
@@ -691,7 +704,7 @@ body.motion-on .statement-shot:first-child {
   }
 
   body.motion-on .statement-copy {
-    min-height: 9.5rem;
+    min-height: 12rem;
   }
 
   body.motion-on .statement {
@@ -702,8 +715,8 @@ body.motion-on .statement-shot:first-child {
   }
 
   body.motion-on .statement-phone {
-    height: min(34rem, calc(100svh - var(--header-h) - 5.5rem));
-    width: min(22rem, 28vw);
+    height: min(36rem, calc(100svh - var(--header-h) - 4.8rem));
+    width: min(23rem, 30vw);
     justify-self: center;
   }
 }

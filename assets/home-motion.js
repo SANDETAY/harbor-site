@@ -8,6 +8,7 @@
   var hero = document.querySelector(".hero");
   var copy = document.querySelector("[data-hero-copy]");
   var phone = document.querySelector("[data-hero-phone]");
+  var highlights = document.querySelector(".highlights");
   var lookPin = document.querySelector("[data-look-pin]");
   var look = document.querySelector(".look");
   var statements = document.querySelector(".statements");
@@ -40,7 +41,12 @@
     if (track && hero) {
       var pinH = Math.max(420, window.innerHeight - headerH());
       hero.style.height = pinH + "px";
-      track.style.height = (pinH + window.innerHeight * 1.12) + "px";
+      var cover = 0;
+      if (highlights) {
+        var gap = parseFloat(getComputedStyle(highlights).marginTop) || 0;
+        cover = highlights.offsetHeight + gap;
+      }
+      track.style.height = (pinH + cover) + "px";
       if (phone) {
         phone.style.transform = "none";
         var heroBox = hero.getBoundingClientRect();
@@ -51,7 +57,10 @@
       }
     }
     if (lookPin && look) {
-      lookPin.style.height = (look.offsetHeight + window.innerHeight * 0.82) + "px";
+      var dwell = window.innerHeight + Math.round(window.innerHeight * 0.55);
+      var cover = window.innerHeight;
+      lookPin.style.height = (look.offsetHeight + dwell + cover) + "px";
+      if (statements) statements.style.marginTop = (-cover) + "px";
     }
     if (statements) {
       statements.style.height = (window.innerHeight * (1.18 + lines.length * 0.5)) + "px";
@@ -69,28 +78,36 @@
   function paintHero(progress) {
     if (!copy || !phone || !hero) return;
     var mobile = window.innerWidth < 860;
-    var copyOut = smooth(progress / (mobile ? 0.28 : 0.34));
+    var copyOut = smooth(progress / (mobile ? 0.2 : 0.22));
     copy.style.opacity = String(1 - copyOut);
     copy.style.transform = "translate3d(0," + (-42 * copyOut).toFixed(2) + "px,0)";
     copy.style.pointerEvents = copyOut > 0.92 ? "none" : "auto";
     copy.style.visibility = copyOut > 0.98 ? "hidden" : "visible";
 
-    var settle = smooth((progress - (mobile ? 0.12 : 0.05)) / 0.42);
-    var handoff = smooth((progress - 0.78) / 0.22);
-    var fitScale = phoneH > 0 ? Math.min(mobile ? 1.16 : 1.04, (hero.offsetHeight - 48) / phoneH) : 1;
+    var settle = smooth((progress - (mobile ? 0.08 : 0.04)) / 0.3);
+    var handoff = smooth((progress - 0.7) / 0.16);
+    var fitScale = phoneH > 0 ? Math.min(mobile ? 1.16 : 1.12, (hero.offsetHeight - 36) / phoneH) : 1;
     var scale = mobile
-      ? 1 + (fitScale - 1) * settle - handoff * 0.03
-      : 1 + (fitScale - 1) * settle * 0.35 - handoff * 0.02;
+      ? 1 + (fitScale - 1) * settle - handoff * 0.04
+      : 1 + (fitScale - 1) * settle - handoff * 0.05;
     var layoutCenterY = phoneLayoutTop + phoneH / 2;
     var rise = mobile
       ? (hero.offsetHeight / 2 - layoutCenterY) * settle * 0.86
-      : -10 * settle;
+      : (hero.offsetHeight / 2 - layoutCenterY) * settle * 0.42;
     var layoutCenterX = phoneLayoutLeft + (phone.offsetWidth / 2);
     var drift = mobile
       ? 0
-      : (hero.offsetWidth / 2 - layoutCenterX) * settle * 0.72;
+      : (hero.offsetWidth / 2 - layoutCenterX) * settle * 0.78;
+    var cover = 0;
+    if (highlights) {
+      var coverStart = headerH() + hero.offsetHeight * 0.58;
+      var coverEnd = headerH() + 18;
+      cover = smooth((coverStart - highlights.getBoundingClientRect().top) / Math.max(1, coverStart - coverEnd));
+    }
+    scale = scale * (1 - cover * 0.08);
+    rise -= cover * (mobile ? 28 : 18);
     phone.style.transform = "translate3d(" + drift.toFixed(2) + "px," + rise.toFixed(2) + "px,0) scale(" + scale.toFixed(4) + ")";
-    phone.style.opacity = "1";
+    phone.style.opacity = String((1 - cover * 0.62).toFixed(4));
   }
 
   function paintBeats() {
@@ -98,7 +115,7 @@
     for (var i = 0; i < beats.length; i++) {
       var el = beats[i];
       var rect = el.getBoundingClientRect();
-      var enter = smooth((vh * 1.06 - rect.top) / (vh * 0.4));
+      var enter = smooth((vh * 0.92 - rect.top) / (vh * 0.22));
       var rise = (1 - enter) * 36;
       var scale = 1;
       if (el.classList.contains("look-stage") || el.classList.contains("pricing-phone")) {
@@ -115,30 +132,45 @@
     var span = statements.offsetHeight - window.innerHeight;
     var progress = span <= 0 ? 0 : clamp(-rect.top / span, 0, 1);
     var position = progress * (lines.length - 1);
-    var pin = statements.querySelector(".statements-pin");
-    if (stage && pin) {
-      var pinRect = pin.getBoundingClientRect();
-      var visibleTop = Math.max(pinRect.top, headerH());
-      var visibleBottom = Math.min(pinRect.bottom, window.innerHeight);
-      var shift = 0;
-      if (visibleBottom > visibleTop) {
-        shift = ((visibleTop + visibleBottom) / 2) - (pinRect.top + pinRect.height / 2);
-      }
-      stage.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+    if (stage) stage.style.transform = "translate3d(0,0,0)";
+    if (look) {
+      var cover = clamp((window.innerHeight * 0.78 - rect.top) / (window.innerHeight * 0.78), 0, 1);
+      var fade = smooth(cover);
+      look.style.opacity = String((1 - fade * 0.42).toFixed(4));
+      look.style.transform = "translate3d(0," + (-22 * fade).toFixed(2) + "px,0)";
     }
     for (var i = 0; i < lines.length; i++) {
       var delta = position - i;
       var dist = Math.abs(delta);
-      var visible = dist <= 0.22 ? 1 : dist >= 0.78 ? 0 : 1 - smooth((dist - 0.22) / 0.56);
-      var lift = (delta * -78).toFixed(2);
+      var hold = 0.34;
+      var gone = 0.78;
+      var visible = dist <= hold ? 1 : dist >= gone ? 0 : 1 - smooth((dist - hold) / (gone - hold));
       var mobile = window.innerWidth < 860;
-      lines[i].style.opacity = String(visible);
+      var lift = (delta * (mobile ? -54 : -78)).toFixed(2);
+      lines[i].style.opacity = String(visible.toFixed(4));
       lines[i].style.transform = mobile
         ? "translate3d(-50%, calc(-50% + " + lift + "px), 0)"
         : "translate3d(0, calc(-50% + " + lift + "px), 0)";
       if (shots[i]) {
-        shots[i].style.opacity = String(visible);
-        shots[i].style.transform = "translate3d(-50%, 0, 0) scale(" + (0.965 + visible * 0.035).toFixed(4) + ")";
+        var shotHold = 0.28;
+        var shotGone = 0.76;
+        var shotOp = 0;
+        var shotShift = 0;
+        var shotScale = 0.94;
+        if (dist <= shotHold) {
+          shotOp = 1;
+          shotScale = 1;
+        } else if (dist < shotGone) {
+          var swap = smooth((dist - shotHold) / (shotGone - shotHold));
+          shotOp = 1 - swap;
+          shotShift = swap;
+          shotScale = 1 - swap * 0.06;
+        }
+        var shotX = 0;
+        if (delta < 0) shotX = shotShift * (mobile ? 78 : 112);
+        else if (delta > 0) shotX = -shotShift * (mobile ? 62 : 88);
+        shots[i].style.opacity = String(shotOp.toFixed(4));
+        shots[i].style.transform = "translate3d(calc(-50% + " + shotX.toFixed(2) + "px), 0, 0) scale(" + shotScale.toFixed(4) + ")";
       }
     }
   }
