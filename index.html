@@ -43,20 +43,22 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Fewer decisions. A calmer home.</h1>
-        <p class="hero-lead">The Daily Brief, tasks, groceries, pantry, and money, on your iPhone.</p>
-        <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
-      </div>
-      <figure class="hero-phone">
-        <img src="/images/app/daily-brief.webp" width="720" height="1564" alt="Harbor home screen with a Daily Brief listing a bill, rain jackets, and taco skillet tonight, plus a Calendar tile showing 3 events today.">
-      </figure>
-    </section>
+    <div class="hero-track" data-hero-track>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy" data-hero-copy>
+          <h1 id="hero-title">Fewer decisions. A calmer home.</h1>
+          <p class="hero-lead">The Daily Brief, tasks, groceries, pantry, and money, on your iPhone.</p>
+          <a class="btn" data-public-testflight href="https://testflight.apple.com/join/17NqZMvN">Join the TestFlight beta</a>
+        </div>
+        <figure class="hero-phone" data-hero-phone>
+          <img src="/images/app/daily-brief.webp" width="1080" height="2347" alt="Harbor home screen with a Daily Brief listing a bill, rain jackets, and taco skillet tonight, plus a Calendar tile showing 3 events today.">
+        </figure>
+      </section>
+    </div>
 
     <section class="highlights" aria-labelledby="highlights-title">
       <div class="wrap">
-        <h2 id="highlights-title" class="visually-hidden">Highlights</h2>
+        <h2 id="highlights-title">Highlights</h2>
         <ul>
           <li>Daily Brief lists the day’s notes.</li>
           <li>Calendar tile shows 3 events today.</li>
@@ -73,42 +75,43 @@
       </div>
     </section>
 
-    <section class="look" id="closer-look" aria-labelledby="look-title">
-      <div class="wrap look-head">
-        <h2 id="look-title">Take a closer look</h2>
-        <p>Swipe, drag, or use the arrows. Each screen is the real Harbor app.</p>
-      </div>
+    <div class="look-pin" data-look-pin>
+      <section class="look" id="closer-look" aria-labelledby="look-title">
+        <div class="wrap look-head">
+          <h2 id="look-title">Take a closer look</h2>
+          <p>Swipe, drag, or use the arrows. Each screen is the real Harbor app.</p>
+        </div>
       <div class="look-stage" data-look>
         <div class="look-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Harbor screens">
           <article class="look-slide" data-kicker="Daily Brief" data-title="A short note for the day." data-copy="Pay the electric bill, pack rain jackets, and taco skillet tonight. Calendar shows 3 events today.">
-            <img src="/images/app/daily-brief.webp" width="720" height="1564" alt="Harbor home screen with a Daily Brief card listing a bill, rain jackets, and taco skillet tonight, plus a Calendar tile showing 3 events today.">
+            <img src="/images/app/daily-brief.webp" width="1080" height="2347" alt="Harbor home screen with a Daily Brief card listing a bill, rain jackets, and taco skillet tonight, plus a Calendar tile showing 3 events today.">
           </article>
           <article class="look-slide" data-kicker="Add" data-title="Pick what you want to add." data-copy="Task, Event, Grocery, Dinner, and Quick Add.">
-            <img src="/images/app/add-sheet.webp" width="720" height="1564" loading="lazy" alt="Harbor Add to Harbor sheet with Task, Event, Grocery, Dinner, and a Quick Add button.">
+            <img src="/images/app/add-sheet.webp" width="1080" height="2347" loading="lazy" alt="Harbor Add to Harbor sheet with Task, Event, Grocery, Dinner, and a Quick Add button.">
           </article>
           <article class="look-slide" data-kicker="Tasks" data-title="Add a task, with when and tags." data-copy="Set the time of day, repeat, assign, notes, and tags.">
-            <img src="/images/app/new-task.webp" width="720" height="1564" loading="lazy" alt="Harbor New Task sheet with title, time of day, day, repeat, assign, notes, and tags.">
+            <img src="/images/app/new-task.webp" width="1080" height="2347" loading="lazy" alt="Harbor New Task sheet with title, time of day, day, repeat, assign, notes, and tags.">
           </article>
           <article class="look-slide" data-kicker="Groceries" data-title="One list, grouped by aisle." data-copy="Apples, spinach, bananas, milk, and bread under Produce, Dairy, and Bakery.">
-            <img src="/images/app/groceries.webp" width="720" height="1564" loading="lazy" alt="Harbor groceries list with apples, spinach, bananas, milk, and bread under aisle headings.">
+            <img src="/images/app/groceries.webp" width="1080" height="2347" loading="lazy" alt="Harbor groceries list with apples, spinach, bananas, milk, and bread under aisle headings.">
           </article>
           <article class="look-slide" data-kicker="Lock Screen" data-title="The next grocery, without opening the app." data-copy="Milk, 1 gal, Dairy, with a check to mark it done.">
-            <img src="/images/app/lock-groceries.webp" width="720" height="1564" loading="lazy" alt="iPhone Lock Screen with a Harbor Groceries activity showing Milk, 1 gal, Dairy, and 0 of 6.">
+            <img src="/images/app/lock-groceries.webp" width="1080" height="2347" loading="lazy" alt="iPhone Lock Screen with a Harbor Groceries activity showing Milk, 1 gal, Dairy, and 0 of 6.">
           </article>
           <article class="look-slide" data-kicker="Pantry" data-title="What to use soon, and what is in the fridge." data-copy="Greek yogurt, chicken thighs, and milk under Use soon. Fridge also lists eggs. Freezer is below.">
-            <img src="/images/app/pantry.webp" width="720" height="1564" loading="lazy" alt="Harbor Pantry in dark mode, with Use soon listing Greek yogurt, chicken thighs, and milk, Fridge listing eggs, and a Freezer heading below.">
+            <img src="/images/app/pantry.webp" width="1080" height="2347" loading="lazy" alt="Harbor Pantry in dark mode, with Use soon listing Greek yogurt, chicken thighs, and milk, Fridge listing eggs, and a Freezer heading below.">
           </article>
           <article class="look-slide" data-kicker="Pantry item" data-title="Open an item, then add it to Groceries." data-copy="Greek yogurt: 1 tub in the fridge, expires tomorrow, Add to Groceries.">
-            <img src="/images/app/pantry-item.webp" width="720" height="1564" loading="lazy" alt="Harbor pantry item sheet for Greek yogurt, with quantity, fridge, expiry, restock, and Add to Groceries.">
+            <img src="/images/app/pantry-item.webp" width="1080" height="2347" loading="lazy" alt="Harbor pantry item sheet for Greek yogurt, with quantity, fridge, expiry, restock, and Add to Groceries.">
           </article>
           <article class="look-slide" data-kicker="Receipt" data-title="Check the receipt, then add it to Pantry." data-copy="Eggs, chicken, milk, and bananas, then Add 4 to pantry.">
-            <img src="/images/app/receipt-review.webp" width="720" height="1564" loading="lazy" alt="Harbor Review receipt screen with eggs, rotisserie chicken, milk, and bananas, and Add 4 to pantry.">
+            <img src="/images/app/receipt-review.webp" width="1080" height="2347" loading="lazy" alt="Harbor Review receipt screen with eggs, rotisserie chicken, milk, and bananas, and Add 4 to pantry.">
           </article>
           <article class="look-slide" data-kicker="Search" data-title="One search across the home." data-copy="Milk as a grocery and a fridge item, Milk Bar spending, a bill note, and Milk carry in Gym.">
-            <img src="/images/app/search.webp" width="720" height="1564" loading="lazy" alt="Harbor Search results for milk, showing a grocery, a pantry fridge item, Milk Bar, a money note, and Milk carry under Gym.">
+            <img src="/images/app/search.webp" width="1080" height="2347" loading="lazy" alt="Harbor Search results for milk, showing a grocery, a pantry fridge item, Milk Bar, a money note, and Milk carry under Gym.">
           </article>
           <article class="look-slide" data-kicker="Money" data-title="Review the rows before they import." data-copy="sample-bank-december.csv, 48 selected rows, then Import 48 transactions.">
-            <img src="/images/app/import-review.webp" width="720" height="1564" loading="lazy" alt="Harbor Review and Import screen for a sample bank file, with selected transactions and an Import button.">
+            <img src="/images/app/import-review.webp" width="1080" height="2347" loading="lazy" alt="Harbor Review and Import screen for a sample bank file, with selected transactions and an Import button.">
           </article>
         </div>
         <div class="look-caption" aria-live="polite">
@@ -122,18 +125,36 @@
           <button class="look-arrow" type="button" data-look-next aria-label="Next screen">›</button>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
 
     <section class="statements" aria-label="What Harbor shows">
-      <p>Daily Brief: the bill, the jackets, tonight’s dinner.</p>
-      <p>Calendar tile: 3 events today.</p>
-      <p>Add a task, with when and tags.</p>
-      <p>Groceries, grouped by aisle.</p>
-      <p>Milk, next on the Lock Screen.</p>
-      <p>Pantry: use soon, fridge, freezer.</p>
-      <p>Receipt checked, then Add 4 to pantry.</p>
-      <p>Search milk across Food, Money, and Gym.</p>
-      <p>Review the bank rows, then import.</p>
+      <div class="statements-pin">
+        <div class="statements-stage">
+          <div class="statement-copy">
+            <p class="statement">Daily Brief: the bill, the jackets, tonight’s dinner.</p>
+            <p class="statement">Calendar tile: 3 events today.</p>
+            <p class="statement">Add a task, with when and tags.</p>
+            <p class="statement">Groceries, grouped by aisle.</p>
+            <p class="statement">Milk, next on the Lock Screen.</p>
+            <p class="statement">Pantry: use soon, fridge, freezer.</p>
+            <p class="statement">Receipt checked, then Add 4 to pantry.</p>
+            <p class="statement">Search milk across Food, Money, and Gym.</p>
+            <p class="statement">Review the bank rows, then import.</p>
+          </div>
+          <figure class="statement-phone" aria-hidden="true">
+            <img class="statement-shot" src="/images/app/daily-brief.webp" width="1080" height="2347" alt="">
+            <img class="statement-shot" src="/images/app/daily-brief.webp" width="1080" height="2347" alt="">
+            <img class="statement-shot" src="/images/app/new-task.webp" width="1080" height="2347" loading="lazy" alt="">
+            <img class="statement-shot" src="/images/app/groceries.webp" width="1080" height="2347" loading="lazy" alt="">
+            <img class="statement-shot" src="/images/app/lock-groceries.webp" width="1080" height="2347" loading="lazy" alt="">
+            <img class="statement-shot" src="/images/app/pantry.webp" width="1080" height="2347" loading="lazy" alt="">
+            <img class="statement-shot" src="/images/app/receipt-review.webp" width="1080" height="2347" loading="lazy" alt="">
+            <img class="statement-shot" src="/images/app/search.webp" width="1080" height="2347" loading="lazy" alt="">
+            <img class="statement-shot" src="/images/app/import-review.webp" width="1080" height="2347" loading="lazy" alt="">
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section class="pricing" id="plus" aria-labelledby="plus-title">
@@ -162,7 +183,7 @@
           <p class="fine">Cancel anytime in iPhone Settings. Harbor stays free if you never subscribe.</p>
         </div>
         <figure class="pricing-phone">
-          <img src="/images/app/paywall.webp" width="720" height="1564" loading="lazy" alt="Harbor Plus screen with $39.99 a year and a 14-day trial, or $4.99 a month and a 7-day trial.">
+          <img src="/images/app/paywall.webp" width="1080" height="2347" loading="lazy" alt="Harbor Plus screen with $39.99 a year and a 14-day trial, or $4.99 a month and a 7-day trial.">
         </figure>
       </div>
     </section>
@@ -239,5 +260,6 @@
   <script src="/assets/testflight.js"></script>
   <script src="/assets/site.js"></script>
   <script src="/assets/gallery.js"></script>
+  <script src="/assets/home-motion.js"></script>
 </body>
 </html>
