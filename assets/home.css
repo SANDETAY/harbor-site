@@ -129,12 +129,42 @@ body.home .site-header {
 }
 
 .highlights li {
-  font-size: 1.125rem;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  padding: 0.85rem 0;
+  padding: 0.95rem 0;
   border-bottom: 1px solid var(--line);
   max-width: 36rem;
+}
+
+.highlight-line,
+.highlight-note {
+  margin: 0;
+}
+
+.highlight-line {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  font-weight: 560;
+}
+
+.highlight-note {
+  margin-top: 0.22rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.plus-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--mint-ink);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  vertical-align: 0.12em;
 }
 
 .look,
@@ -561,8 +591,9 @@ body.motion-on .closing {
 }
 
 body.motion-on .highlights {
-  margin-top: 78vh;
+  margin-top: 132vh;
   min-height: calc(100svh - var(--header-h));
+  opacity: 0;
 }
 
 body.motion-on .hero {
@@ -598,8 +629,7 @@ body.motion-on .hero-phone {
 
 body.motion-on .hero-copy,
 body.motion-on .hero-phone,
-body.motion-on .highlights h2,
-body.motion-on .highlights li,
+body.motion-on .highlights,
 body.motion-on .look-head,
 body.motion-on .look-stage,
 body.motion-on .pricing-grid > *,
